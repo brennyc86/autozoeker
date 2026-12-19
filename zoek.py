@@ -995,6 +995,9 @@ def main():
                 uniek[("oud", oid)] = o
                 continue
             o["gemist"] = o.get("gemist", 0) + 1
+            if o.get("ronde") == "ev" and sleutel(o) not in likes and o["id"] not in likes and \
+                    (o["gemist"] >= 2 or EV_ROMMEL.search(o.get("titel", ""))):
+                continue        # elektrische auto buiten het zoekvenster (of rommel): niet bewaren, niet nacontroleren
             if o["gemist"] >= 2 and probes < PROBES_OUD_MAX:
                 probes += 1
                 st = probe(o)
