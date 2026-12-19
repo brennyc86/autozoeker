@@ -86,5 +86,13 @@
   "ruim_max": 10000,
   "ruim_max_elektrisch": 25000,
   "extra_per_model": 12,
-  "extra_elektrisch_per_model": 8
+  "extra_elektrisch_per_model": 8,
+  "elektrisch_alle": {
+    "aan": true,
+    "min_prijs": 1000,
+    "max_prijs": 15000,
+    "max_per_bron": 700,
+    "nieuwe_details_per_run": 300,
+    "bewaar_dagen_offline": 7
+  }
 }

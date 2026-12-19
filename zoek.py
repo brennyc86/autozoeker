@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zoekt hoge personen-MPV's (Berlingo, Partner, Kangoo ...) op Marktplaats en AutoScout24,
 haalt per kenteken de RDW-gegevens op en schrijft docs/data.json. Alleen standaardbibliotheek."""
-import json, math, re, time, urllib.request, urllib.error, urllib.parse, datetime, pathlib, sys
+import json, math, re, time, urllib.request, urllib.error, urllib.parse, datetime, pathlib, sys, unicodedata
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "nl-NL,nl;q=0.9"}
@@ -169,8 +169,8 @@ def marktplaats(model):
 def mp_zoek(model, elek):
     uit, off, extra = [], 0, Extra()
     trefwoord = [w for w in model["mp"].split() if w not in ("citroen", "peugeot", "opel")]
-    while off < 600:
-        q = urllib.parse.urlencode({"query": model["mp"], "l1CategoryId": 91, "limit": 100, "offset": off,
+    while off < 900:                    # de API geeft 30 advertenties per pagina, ook als je om meer vraagt
+        q = urllib.parse.urlencode({"query": model["mp"], "l1CategoryId": 91, "limit": 30, "offset": off,
                                     "sortBy": "PRICE", "sortOrder": "INCREASING"})
         if elek:
             q += "&attributesById[]=11756"          # brandstof = Elektrisch
@@ -193,31 +193,55 @@ def mp_zoek(model, elek):
                 continue
             if not extra.toelaten(p, attr(l, "fuel")):
                 continue
-            opties = " ".join(sum([a.get("values", []) for a in l.get("attributes", [])], []))
-            tekst = titel + " " + l.get("description", "") + " " + l.get("categorySpecificDescription", "")
-            url = "https://www.marktplaats.nl" + l.get("vipUrl", "")
-            kt = KENTEKEN_RE.search(tekst)
-            uit.append({
-                "bron": "Marktplaats", "id": "mp-" + l["itemId"], "model": model["naam"], "titel": titel,
-                "prijs": round(p), "vraagprijs": round(p),
-                "prijs_twijfel": p < 100 or pt in ("SEE_DESCRIPTION", "ON_REQUEST"),
-                "prijstype": {"FIXED": "vast", "MIN_BID": "bieden", "FREE": "gratis", "FAST_BID": "bieden",
-                              "SEE_DESCRIPTION": "zie omschrijving"}.get(pt, pt.lower()),
-                "jaar": int(jaar), "km": int(km), "brandstof": attr(l, "fuel"), "versnelling": versnelling(attr(l, "transmission")), "apk": apk_uit_tekst(tekst), "apk_bron": "tekst" if apk_uit_tekst(tekst) else "",
-                "kenteken": schoon_kenteken(kt.group(1)) if kt else "", "trekhaak": heeft_trekhaak(opties + " " + tekst),
-                "lat": l["location"].get("latitude"), "lon": l["location"].get("longitude"),
-                "plaats": l["location"].get("cityName", ""), "verkoper": l.get("sellerInformation", {}).get("sellerName", ""),
-                "type_verkoper": "", "grijs": grijs_kenteken(tekst, url, titel), "marge": "marge" in tekst.lower(),
-                "export": bool(EXPORT_RE.search(tekst)), "geplaatst": l.get("date", ""),
-                "gereserveerd": bool(l.get("reserved")) or bool(re.search(r"\b(gereserveerd|reserved|verkocht|sold)\b", titel, re.I)),
-                "foto": ("https:" + l["imageUrls"][0]) if l.get("imageUrls") else "",
-                "url": url, "tekst": re.sub(r"\s+", " ", l.get("description", ""))[:240],
-            })
-        if ls[-1]["priceInfo"].get("priceCents", 0) / 100 > (RUIM_EL if elek else RUIM):
+            uit.append(mp_item(l, model["naam"]))
+        laatste = ls[-1]["priceInfo"].get("priceCents", 0) / 100
+        if laatste > (RUIM_EL if elek else RUIM) or (laatste > MAX and (extra.el >= EXTRA_EL if elek else extra.n >= EXTRA)):
             break
-        off += 100
+        off += 30
         time.sleep(0.7)
     return uit
+
+
+def mp_item(l, modelnaam):
+    """Eén Marktplaats-zoekresultaat omzetten naar ons formaat."""
+    p = l["priceInfo"].get("priceCents", 0) / 100
+    pt = l["priceInfo"].get("priceType", "")
+    titel = l["title"]
+    jaar, km = attr(l, "constructionYear"), attr(l, "mileage")
+    opties = " ".join(sum([a.get("values", []) for a in l.get("attributes", [])], []))
+    tekst = titel + " " + l.get("description", "") + " " + l.get("categorySpecificDescription", "")
+    url = "https://www.marktplaats.nl" + l.get("vipUrl", "")
+    kt = KENTEKEN_RE.search(tekst)
+    a = {
+        "bron": "Marktplaats", "id": "mp-" + l["itemId"], "model": modelnaam, "titel": titel,
+        "prijs": round(p), "vraagprijs": round(p),
+        "prijs_twijfel": p < 100 or pt in ("SEE_DESCRIPTION", "ON_REQUEST"),
+        "prijstype": {"FIXED": "vast", "MIN_BID": "bieden", "FREE": "gratis", "FAST_BID": "bieden",
+                      "SEE_DESCRIPTION": "zie omschrijving"}.get(pt, pt.lower()),
+        "jaar": int(jaar), "km": int(km), "brandstof": attr(l, "fuel"), "versnelling": versnelling(attr(l, "transmission")), "apk": apk_uit_tekst(tekst), "apk_bron": "tekst" if apk_uit_tekst(tekst) else "",
+        "kenteken": schoon_kenteken(kt.group(1)) if kt else "", "trekhaak": heeft_trekhaak(opties + " " + tekst),
+        "lat": l["location"].get("latitude"), "lon": l["location"].get("longitude"),
+        "plaats": l["location"].get("cityName", ""), "verkoper": l.get("sellerInformation", {}).get("sellerName", ""),
+        "type_verkoper": "", "grijs": grijs_kenteken(tekst, url, titel), "marge": "marge" in tekst.lower(),
+        "export": bool(EXPORT_RE.search(tekst)), "geplaatst": l.get("date", ""),
+        "gereserveerd": bool(l.get("reserved")) or bool(re.search(r"\b(gereserveerd|reserved|verkocht|sold)\b", titel, re.I)),
+        "foto": ("https:" + l["imageUrls"][0]) if l.get("imageUrls") else "",
+        "url": url, "tekst": re.sub(r"\s+", " ", l.get("description", ""))[:240],
+    }
+    return extra_velden(a, attr(l, "body"), attr(l, "range"), attr(l, "batteryCapacity"))
+
+
+def extra_velden(a, carrosserie, radius, kwh):
+    """Carrosserie en de actieradius/accu zoals de advertentie ze noemt (alleen opslaan als ze er zijn)."""
+    if carrosserie:
+        a["carrosserie"] = carrosserie
+    r = re.search(r"(\d{2,4})\s*km", radius or "")
+    if r and 30 <= int(r.group(1)) <= 1200:
+        a["ad_radius"] = int(r.group(1))
+    k = re.search(r"(\d{1,3}(?:[.,]\d)?)\s*kwh", kwh or "", re.I)
+    if k and 5 <= float(k.group(1).replace(",", ".")) <= 250:
+        a["ad_kwh"] = float(k.group(1).replace(",", "."))
+    return a
 
 
 def mp_detail(a, oud):
@@ -309,31 +333,36 @@ def as_zoek(model, mk, md, elek):
             break
         pp = json.loads(m.group(1))["props"]["pageProps"]
         for l in pp.get("listings", []):
-            v = l["vehicle"]
-            if l["location"].get("countryCode") != "NL":
-                continue
-            det = {d["ariaLabel"]: d["data"] for d in l.get("vehicleDetails", [])}
-            km = re.sub(r"\D", "", det.get("Kilometerstand", "") or "0")
-            jr = re.search(r"(\d{4})", det.get("Bouwjaar", ""))
-            uit.append({
-                "bron": "AutoScout24", "id": "as-" + l["id"], "model": model["naam"],
-                "titel": f'{v.get("make","")} {v.get("model","")} {v.get("modelVersionInput") or ""}'.strip(),
-                "prijs": l["price"]["priceRaw"], "vraagprijs": l["price"]["priceRaw"],
-                "prijs_twijfel": l["price"]["priceRaw"] < 100, "prijstype": "vast",
-                "jaar": int(jr.group(1)) if jr else 0, "km": int(km or 0), "brandstof": v.get("fuel", ""),
-                "versnelling": versnelling(v.get("transmission") or det.get("Transmissie", "")),
-                "apk": "", "apk_bron": "", "kenteken": "", "trekhaak": False,
-                "postcode": (l["location"].get("zip") or "").upper().replace(" ", ""),
-                "plaats": l["location"].get("city", "").title(), "verkoper": "",
-                "type_verkoper": "handelaar" if l["seller"]["type"] == "Dealer" else "particulier",
-                "grijs": bool(TITEL_VAN.search(v.get("modelVersionInput") or "")), "marge": False, "export": False,
-                "geplaatst": "", "foto": (l.get("images") or [""])[0],
-                "url": "https://www.autoscout24.nl" + l["url"].split("?")[0], "tekst": "",
-            })
+            if l["location"].get("countryCode") == "NL":
+                uit.append(as_item(l, model["naam"]))
         if pag >= pp.get("numberOfPages", 1):
             break
         time.sleep(0.7)
     return uit
+
+
+def as_item(l, modelnaam):
+    """Eén AutoScout24-zoekresultaat omzetten naar ons formaat."""
+    v = l["vehicle"]
+    det = {d["ariaLabel"]: d["data"] for d in l.get("vehicleDetails", [])}
+    km = re.sub(r"\D", "", det.get("Kilometerstand", "") or "0")
+    jr = re.search(r"(\d{4})", det.get("Bouwjaar", ""))
+    a = {
+        "bron": "AutoScout24", "id": "as-" + l["id"], "model": modelnaam,
+        "titel": f'{v.get("make","")} {v.get("model","")} {v.get("modelVersionInput") or ""}'.strip(),
+        "prijs": l["price"]["priceRaw"], "vraagprijs": l["price"]["priceRaw"],
+        "prijs_twijfel": l["price"]["priceRaw"] < 100, "prijstype": "vast",
+        "jaar": int(jr.group(1)) if jr else 0, "km": int(km or 0), "brandstof": v.get("fuel", ""),
+        "versnelling": versnelling(v.get("transmission") or det.get("Transmissie", "")),
+        "apk": "", "apk_bron": "", "kenteken": "", "trekhaak": False,
+        "postcode": (l["location"].get("zip") or "").upper().replace(" ", ""),
+        "plaats": l["location"].get("city", "").title(), "verkoper": "",
+        "type_verkoper": "handelaar" if l["seller"]["type"] == "Dealer" else "particulier",
+        "grijs": bool(TITEL_VAN.search(v.get("modelVersionInput") or "")), "marge": False, "export": False,
+        "geplaatst": "", "foto": (l.get("images") or [""])[0],
+        "url": "https://www.autoscout24.nl" + l["url"].split("?")[0], "tekst": "",
+    }
+    return extra_velden(a, "", det.get("actieradius", ""), a["titel"])
 
 
 def as_detail(a, oud):
@@ -385,6 +414,301 @@ def as_detail(a, oud):
     time.sleep(0.4)
 
 
+# ---------------------------------------------------------------- alle elektrische auto's
+EV = CFG.get("elektrisch_alle", {})
+EV_MIN, EV_MAX = EV.get("min_prijs", 1000), EV.get("max_prijs", 15000)
+EV_PER_BRON = EV.get("max_per_bron", 700)
+EV_ROMMEL = re.compile(r"lease ?-?(?:ter )?overname|leaseovername|overname lease|private ?lease|financial ?lease|gevraagd|gezocht|"
+                       r"inkoop|e-?step|scooter|golfkar|golf ?car|heftruck|spykstaal|goupil|stint|\bkart\b|\bquad\b|brommobiel|"
+                       r"onderdelen|demontage|\bverhuur\b|abonnement|scootmobiel|\b45 ?km|\bami\b|twizy|bir[oò]\b|carver|econelo|"
+                       r"aixam|ligier|microcar|estrima|caravan|wohnm|\bregis\b|^overig|tuk-?tuk|per maand|\bp/m\b|\bp\.m\.", re.I)
+MERK_NAAM = {"mercedes-benz": "Mercedes-Benz", "bmw": "BMW", "mg": "MG", "byd": "BYD", "ds": "DS", "vw": "Volkswagen",
+             "citroen": "Citroën", "kia": "Kia", "mini": "MINI", "smart": "smart", "cupra": "Cupra", "jac": "JAC",
+             "lynk-co": "Lynk & Co", "xpeng": "XPENG", "gwm": "GWM", "kgm": "KGM", "ssangyong": "SsangYong"}
+
+
+def modelnaam_ev(merk, model, titel):
+    """Camper-modellen houden hun eigen naam; de rest wordt 'Merk Model'."""
+    t = titel.lower()
+    for m in CFG["modellen"]:
+        if all(w in t for w in m["mp"].split() if w not in ("citroen", "peugeot", "opel")):
+            return m["naam"]
+    if not model or model.lower().startswith("overige"):
+        w = titel.split()
+        model = w[1] if len(w) > 1 and w[0].lower() == merk.lower() else (w[0] if w else "")
+    return f"{merk} {model}".strip()
+
+
+def mp_alle_ev():
+    """Alle elektrische auto's op Marktplaats (ook bestelauto's), goedkoopste eerst, tot EV_MAX en EV_PER_BRON."""
+    uit, off, ids = [], 0, set()
+    while off < 3000 and len(uit) < EV_PER_BRON:
+        q = urllib.parse.urlencode({"l1CategoryId": 91, "limit": 30, "offset": off, "sortBy": "PRICE", "sortOrder": "INCREASING"})
+        q += f"&attributesById[]=11756&attributeRanges[]=PriceCents:{EV_MIN * 100}:{EV_MAX * 100}"
+        txt = haal("https://www.marktplaats.nl/lrp/api/search?" + q)
+        ls = json.loads(txt).get("listings", []) if txt else []
+        for l in ls:
+            titel = l["title"]
+            if l["itemId"] in ids or EV_ROMMEL.search(titel + " " + attr(l, "model")) or not attr(l, "constructionYear") or not attr(l, "mileage"):
+                continue
+            ids.add(l["itemId"])
+            slug = (re.match(r"/v/auto-s/([^/]+)/", l.get("vipUrl", "")) or [None, ""])[1]
+            merk = attr(l, "brand") or ("" if slug in ("bestelauto-s", "overige-auto-s", "oldtimers") else slug)
+            merk = MERK_NAAM.get(merk.lower(), merk.replace("-", " ").title()) if merk else (titel.split() or [""])[0].title()
+            a = mp_item(l, modelnaam_ev(merk, attr(l, "model"), titel))
+            a["merk"], a["ronde"] = merk, "ev"
+            if slug == "bestelauto-s":
+                a["soort"] = "bus"
+            uit.append(a)
+            if len(uit) >= EV_PER_BRON:
+                break
+        if not ls:
+            break
+        off += 30
+        time.sleep(0.7)
+    return uit
+
+
+def as_alle_ev():
+    """Alle elektrische auto's (atype C) en bedrijfsbusjes (atype X) op AutoScout24 in NL. AutoScout toont per zoekvraag
+    hooguit 20 pagina's; daarom wordt een te grote prijsband in tweeën gesplitst."""
+    uit = {}
+
+    def band(atype, lo, hi, diepte=0):
+        basis = f"https://www.autoscout24.nl/lst?atype={atype}&cy=NL&fuel=E&pricefrom={lo}&priceto={hi}&sort=price&desc=0"
+        for pag in range(1, 21):
+            if len(uit) >= EV_PER_BRON:
+                return
+            h = haal(basis + f"&page={pag}")
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S)
+            if not m:
+                return
+            pp = json.loads(m.group(1))["props"]["pageProps"]
+            if pag == 1 and pp.get("numberOfResults", 0) > 380 and hi - lo > 400 and diepte < 6:
+                mid = (lo + hi) // 2
+                time.sleep(0.7)
+                band(atype, lo, mid, diepte + 1)
+                band(atype, mid + 1, hi, diepte + 1)
+                return
+            for l in pp.get("listings", []):
+                v = l["vehicle"]
+                merk = v.get("make", "")
+                if l["location"].get("countryCode") != "NL" or len(uit) >= EV_PER_BRON or \
+                        EV_ROMMEL.search(f'{merk} {v.get("model","")} {v.get("modelVersionInput") or ""}'):
+                    continue
+                a = as_item(l, modelnaam_ev(merk, v.get("model", ""), f'{merk} {v.get("model","")} {v.get("modelVersionInput") or ""}'))
+                a["merk"], a["ronde"] = merk, "ev"
+                if atype == "X":
+                    a["soort"] = "bus"
+                uit.setdefault(a["id"], a)
+            if pag >= pp.get("numberOfPages", 1):
+                return
+            time.sleep(0.7)
+
+    for atype in ("X", "C"):            # eerst de (weinige) bedrijfsbusjes, dan de personenauto's
+        band(atype, EV_MIN, EV_MAX)
+    return list(uit.values())
+
+
+def alle_ev():
+    res = {}
+    if not EV.get("aan", True):
+        return res
+    for naam, fn in (("Marktplaats", mp_alle_ev), ("AutoScout24", as_alle_ev)):
+        try:
+            res[naam] = fn()
+        except Exception as e:
+            print("FOUT alle elektrische", naam, e, file=sys.stderr)
+            res[naam] = []
+    return res
+
+
+BUS_RE = re.compile(r"berlingo|partner|rifter|kangoo|caddy|combo|dobl[oò]|nv ?200|townstar|citan|proace|vivaro|expert|jumpy|"
+                    r"spacetourer|traveller|tourneo|transit|vito\b|eqv|sprinter|crafter|transporter|multivan|caravelle|california|"
+                    r"id\.? ?buzz|\bmaster\b|trafic|movano|ducato|boxer|jumper|\bdaily\b|deliver|scudo|ulysse|talento|primastar|"
+                    r"interstar|\btge\b|staria|zafira life|\bnv ?[34]00|bestel|kastenwagen|\bvan\b|l[1-4]h[1-3]|kipper|koelwagen|"
+                    r"farizon|maxus|\bev ?[389]0\b|cargo", re.I)
+
+
+def soort(a):
+    """'bus' (bestel-/MPV-busje, groot of klein) of 'personenauto'."""
+    if a.get("soort") == "bus" or a.get("grijs") or BUS_RE.search(a.get("model", "") + " " + a.get("titel", "")):
+        return "bus"
+    if re.search(r"bestel|bus\b|mpv", a.get("carrosserie", ""), re.I) and not re.search(r"multi ?purpose|mpv", a.get("carrosserie", ""), re.I):
+        return "bus"
+    return "personenauto"
+
+
+# ---------------------------------------------------------------- accu, actieradius en snelladen
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+MERK_ALIAS = {"mercedes": "mercedesbenz", "vw": "volkswagen", "opelvauxhall": "opel", "dsautomobiles": "ds", "skoda": "skoda"}
+# Modellen zonder eigen vermelding: gegevens van het (technisch gelijke) tweelingmodel gebruiken
+TWEELING = [("opel", r"combo", "peugeot", "epartner"), ("fiat", r"dobl", "peugeot", "epartner"),
+            ("opel", r"vivaro|zafira", "peugeot", "eexpert"), ("fiat", r"scudo|ulysse", "peugeot", "eexpert"),
+            ("citroen", r"berlingo", "citroen", "eberlingo"), ("peugeot", r"rifter", "peugeot", "erifter"),
+            ("toyota", r"proace ?city", "toyota", "proacecity"), ("citroen", r"spacetourer", "citroen", "ejumpy"),
+            ("peugeot", r"traveller", "peugeot", "etraveller"), ("mercedesbenz", r"vito", "mercedesbenz", "evito"),
+            ("nissan", r"nv ?200", "nissan", "env200"), ("kia", r"niro", "kia", "eniro"), ("kia", r"soul", "kia", "esoul")]
+VERBRUIK_OPSLAG = 1.25          # snelweg (± 120 km/u) t.o.v. WLTP-/gemiddeld verbruik
+LAAD_MIN = 5                    # minuten snelladen
+
+
+def merk_key(s):
+    k = norm(s)
+    return MERK_ALIAS.get(k, k)
+
+
+def familie(m):
+    """'IONIQ 5' -> 'ioniq5', 'Leaf' -> 'leaf', 'Kangoo Maxi ZE 33' -> 'kangoo', 'ID. Buzz' -> 'idbuzz'."""
+    t = m.lower().split()
+    f = norm(t[0]) if t else ""
+    if len(t) > 1 and (re.fullmatch(r"\d{1,3}|[a-z0-9]", t[1]) or len(f) < 3):
+        f += norm(t[1])
+    return f
+
+
+def tokens(s):
+    s = re.sub(r"(\d+)\s+(ah|kwh)\b", r"\1\2", (s or "").lower())
+    return {t for t in re.findall(r"[a-z0-9+]+", s) if len(t) > 1}
+
+
+def specs_laden():
+    try:
+        d = json.load(open(ROOT / "ev_specs.json", encoding="utf-8"))
+    except Exception:
+        return {}
+    idx = {}
+    for e in d["auto"]:
+        rest = " ".join(e["m"].split()[1:]) + " " + e.get("var", "")
+        e["_hint"] = {t for t in tokens(rest) if not re.fullmatch(r"\d+(?:kwh)?|kwh|kw|ac|dc|electric|elektrisch|ev", t)}
+        idx.setdefault(merk_key(e["b"]), {}).setdefault(familie(e["m"]), []).append(e)
+    return idx
+
+
+SPECS = specs_laden()
+
+
+def getal(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+
+def zoek_specs(a, kwh_hint):
+    """Kandidaat-vermeldingen uit ev_specs.json voor deze advertentie (zelfde merk + modelfamilie, passend bouwjaar)."""
+    mk = merk_key(a.get("merk") or (a.get("rdw") or {}).get("merk") or (a["titel"].split() or [""])[0])
+    tekst = a.get("model", "") + " " + a["titel"] + " " + (a.get("rdw") or {}).get("type", "")
+    fams = SPECS.get(mk, {})
+    delen = [w for w in re.split(r"[\s|/,;:()*]+", tekst) if w]
+    starts = {norm("".join(delen[i:i + 4])) for i in range(len(delen))}      # familie moet aan het begin van een woord staan
+    hit = [f for f in fams if f and any(st.startswith(f) for st in starts)]
+    cands, via = [], ""
+    if hit:
+        cands = fams[max(hit, key=len)]
+    else:
+        for b, rx, tb, tf in TWEELING:
+            if b == mk and re.search(rx, tekst, re.I) and SPECS.get(tb, {}).get(tf):
+                cands, via = SPECS[tb][tf], tb
+                break
+    if not cands:
+        return [], ""
+    j = a.get("jaar") or 0
+    c = [e for e in cands if not j or e["j"] <= j + 1] or cands
+    if j:
+        c = [e for e in c if e["j"] >= j - 6] or c
+    if kwh_hint:
+        d = lambda e: min(abs(e["k"] - kwh_hint), abs(e["k"] - 0.92 * kwh_hint))
+        tol = max(4, kwh_hint * 0.15)
+        if min(map(d, c)) > tol and min(map(d, cands)) <= tol:     # bouwjaar in de bron wijkt af: accugrootte weegt zwaarder
+            c = cands
+        dmin = min(map(d, c))
+        if dmin <= tol:
+            c = [e for e in c if d(e) <= dmin + 2]
+    tk = tokens(tekst)
+    score = {id(e): len(e["_hint"] & tk) for e in c}
+    if max(score.values()) > 0:
+        c = [e for e in c if score[id(e)] == max(score.values())]
+    return c, via
+
+
+def bereik(xs, nd=0):
+    xs = [x for x in xs if x is not None]
+    if not xs:
+        return None
+    lo, hi = round(min(xs), nd), round(max(xs), nd)
+    return [int(lo) if nd == 0 else lo, int(hi) if nd == 0 else hi]
+
+
+def ev_info(a):
+    """Accu, laadvermogen, actieradius en 'km per 5 minuten snelladen' (schatting) voor een elektrische auto."""
+    r = a.get("rdw") or {}
+    wl_km, wl_wh = getal(r.get("wltp_km")), getal(r.get("wltp_wh"))
+    ne_km, ne_wh = getal(r.get("nedc_km")), getal(r.get("nedc_wh"))
+    m = re.search(r"(\d{2,3}(?:[.,]\d)?)\s*kwh", a["titel"], re.I)
+    kwh_hint = float(m.group(1).replace(",", ".")) if m else a.get("ad_kwh")
+    if not kwh_hint and (wl_km and wl_wh or ne_km and ne_wh):          # accu afleiden uit RDW-actieradius x verbruik
+        kwh_hint = round((wl_km * wl_wh if wl_km and wl_wh else ne_km * ne_wh) / 1000 / 1.18, 1)
+    cands, via = zoek_specs(a, kwh_hint)
+    uniek = {}
+    for e in cands:
+        uniek.setdefault((e["k"], e.get("dc"), e.get("gem")), e)
+    c = list(uniek.values())
+    ev = {}
+    if wl_wh:
+        verbruik, ev["verbruik_bron"] = wl_wh / 10, "RDW (WLTP)"
+    elif c and all(e.get("v") for e in c):
+        verbruik, ev["verbruik_bron"] = sum(e["v"] for e in c) / len(c), "Open EV Data (gemiddeld)"
+    elif ne_wh:
+        verbruik, ev["verbruik_bron"] = ne_wh / 10, "RDW (NEDC)"
+    else:
+        verbruik = None
+    if verbruik:
+        ev["verbruik"] = round(verbruik, 1)
+    rs = [e["r"] for e in c if e.get("r")]
+    if wl_km:
+        ev["radius"], ev["radius_bron"] = int(wl_km), "RDW (WLTP)"
+    elif rs and len(rs) == len(c):
+        ev["radius"], ev["radius_bron"] = bereik(rs), "Open EV Data (WLTP)"
+    elif ne_km:
+        ev["radius"], ev["radius_bron"] = int(ne_km), "RDW (NEDC, oude norm: optimistisch)"
+    elif a.get("ad_radius"):
+        ev["radius"], ev["radius_bron"] = a["ad_radius"], "advertentie"
+    elif c and verbruik:
+        ev["radius"], ev["radius_bron"] = bereik([e["k"] / verbruik * 100 for e in c]), "berekend (accu ÷ verbruik)"
+    if c:
+        ev["accu"] = bereik([e["k"] for e in c], 1)
+        ev["zeker"] = len(c) == 1
+        ev["spec"] = sorted({f'{e["b"]} {e["m"]} {e.get("var", "")}'.strip() + f' (vanaf {e["j"]})' for e in c})[:4]
+        if via:
+            ev["tweeling"] = True
+        noot = {e.get("noot") for e in c if e.get("noot")}
+        if noot:
+            ev["noot"] = "; ".join(sorted(noot))
+        dc = [e for e in c if e.get("dc")]
+        if dc:
+            ev["dc"] = bereik([e["dc"] for e in dc])
+            ev["poort"] = "/".join(sorted({e["p"] for e in dc if e.get("p")}))
+            ev["gem"] = bereik([e["gem"] for e in dc])
+        if len(dc) < len(c):
+            ev["geen_dc"] = "deels" if dc else True
+        ac = [e["ac"] for e in c if e.get("ac")]
+        if ac:
+            ev["ac"] = bereik(ac, 1)
+        if verbruik:
+            sw = verbruik * VERBRUIK_OPSLAG / 100                       # kWh per km op de snelweg
+            ev["snelweg_verbruik"] = round(sw * 100, 1)
+            ev["km5"] = bereik([min(e["gem"] * LAAD_MIN / 60, 0.7 * e["k"]) / sw for e in dc]) if dc else [0, 0]
+            ev["snelweg_radius"] = bereik([0.9 * e["k"] / sw for e in c])
+    elif kwh_hint and m or a.get("ad_kwh"):
+        ev["accu"], ev["accu_bron"] = [kwh_hint or a["ad_kwh"]] * 2, "advertentie"
+    return ev or None
+
+
 # ---------------------------------------------------------------- RDW
 def rdw_json(dataset, where, select=""):
     q = {"$where": where, "$limit": 5000}
@@ -425,6 +749,12 @@ def rdw_ophalen(kentekens):
             if r.get("brandstof_volgnummer") == "1" and r["kenteken"] in uit:
                 uit[r["kenteken"]]["brandstof"] = r.get("brandstof_omschrijving", "")
                 uit[r["kenteken"]]["euro"] = r.get("uitlaatemissieniveau", "")
+                for k, veld in (("wltp_km", "actie_radius_enkel_elektrisch_wltp"), ("wltp_wh", "elektrisch_verbruik_enkel_elektrisch_wltp"),
+                                ("nedc_km", "actieradius"), ("nedc_wh", "elektriciteitsverbruik_volledig_elektrisch")):
+                    if r.get(veld) and getal(r[veld]):
+                        uit[r["kenteken"]][k] = r[veld]
+                if not r.get("actie_radius_enkel_elektrisch_wltp") and r.get("elektrisch_verbruik_enkel_elektrisch_wltp") and r.get("actieradius_extern_oplaadbaar"):
+                    uit[r["kenteken"]]["wltp_km"] = r["actieradius_extern_oplaadbaar"]
         per = {}
         for r in rdw_json("a34c-vvps", w):
             per.setdefault(r["kenteken"], []).append(r)
@@ -531,6 +861,8 @@ def sleutel(a):
 
 
 BEWAAR_DAGEN = 30        # niet-gelikete offline auto's bewaren we zo lang
+DETAIL_NIEUW_MAX = CFG.get("elektrisch_alle", {}).get("nieuwe_details_per_run", 300)
+PROBES_OUD_MAX = 120     # zoveel verdwenen advertenties per run nacontroleren
 
 
 def main():
@@ -554,12 +886,29 @@ def main():
             except Exception as e:
                 print("FOUT", naam, model["naam"], e, file=sys.stderr)
                 bronstatus.setdefault(naam, 0)
+    for naam, res in alle_ev().items():          # alle elektrische auto's (personenauto's en busjes)
+        bronstatus[naam] = bronstatus.get(naam, 0) + len(res)
+        for a in res:
+            if a["id"] in alle:
+                alle[a["id"]]["merk"] = a["merk"]
+            else:
+                alle[a["id"]] = a
     lijst = list(alle.values())
+    overgeslagen, nieuw_detail = set(), 0
     for a in lijst:                     # serieel en rustig: Marktplaats blokkeert snelle verzoeken
+        o = oud.get(a["id"]) or {}
+        if a["id"] not in oud or not (o.get("vs_gezocht") and "btw" in o):
+            nieuw_detail += 1
+            if nieuw_detail > DETAIL_NIEUW_MAX:     # te veel nieuwe advertenties tegelijk: rest volgt in een volgende run
+                overgeslagen.add(a["url"])
+                for k in ("kenteken", "geplaatst_op", "btw", "versnelling", "bakken", "carrosserie", "trekhaak"):
+                    if o.get(k):
+                        a[k] = o[k]
+                continue
         mp_detail(a, oud) if a["bron"] == "Marktplaats" else as_detail(a, oud)
     # Verlopen advertenties eruit: 404/410 op de detailpagina, en per run een deel van de rest steekproefsgewijs controleren
     nu_ = nu
-    kand = sorted([a for a in lijst if a["url"] not in GEHAALD and a["url"] not in WEG],
+    kand = sorted([a for a in lijst if a["url"] not in GEHAALD and a["url"] not in WEG and a["url"] not in overgeslagen],
                   key=lambda a: (oud.get(a["id"]) or {}).get("gecontroleerd", ""))[:CONTROLE_PER_RUN]
     for a in kand:
         time.sleep(0.5)
@@ -583,6 +932,9 @@ def main():
     for a in lijst:
         if a.get("kenteken") in rdw:
             pas_rdw_toe(a, rdw[a["kenteken"]])
+        a["soort"] = soort(a)
+        if elektrisch((a.get("rdw") or {}).get("brandstof") or a.get("brandstof")):
+            a["ev"] = ev_info(a)
         o = oud.get(a["id"])
         res = bool(a.get("gereserveerd"))
         was_res = bool(o and not o.get("online", True) and o.get("offline_reden") == "gereserveerd")
@@ -625,16 +977,21 @@ def main():
         else:
             uniek[sl] = a
     # Auto's van een eerdere run die nu niet meer in de zoekresultaten staan
+    probes = 0
     for oid, o in oud.items():
         if oid in alle:
             continue
         o = dict(o)
+        o.setdefault("soort", soort(o))
+        if "ev" not in o and elektrisch((o.get("rdw") or {}).get("brandstof") or o.get("brandstof")):
+            o["ev"] = ev_info(o)
         if o.get("online", True):
             if bronstatus.get(o["bron"], 0) == 0:       # bron faalde: niets concluderen
                 uniek[("oud", oid)] = o
                 continue
             o["gemist"] = o.get("gemist", 0) + 1
-            if o["gemist"] >= 2:
+            if o["gemist"] >= 2 and probes < PROBES_OUD_MAX:
+                probes += 1
                 st = probe(o)
                 if st == "weg":
                     o["online"], o["offline_sinds"] = False, nu
@@ -645,10 +1002,12 @@ def main():
             o["offline_sinds"] = nu
         if not o.get("online", True) and sleutel(o) not in likes and o["id"] not in likes:
             ouder = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(o["offline_sinds"].replace("Z", "+00:00"))).days
-            if ouder > BEWAAR_DAGEN:
+            if ouder > (EV.get("bewaar_dagen_offline", 7) if o.get("ronde") == "ev" else BEWAAR_DAGEN):
                 continue
         uniek[("oud", oid)] = o
-    uit = {"bijgewerkt": nu, "max_prijs": MAX, "ruim_max": RUIM, "ruim_max_elektrisch": RUIM_EL, "thuis": CFG.get("thuis", {}).get("naam", ""), "bronnen": bronstatus, "rdw_gevonden": len(rdw), "kentekens": len(kentekens),
+    uit = {"bijgewerkt": nu, "max_prijs": MAX, "ruim_max": RUIM, "ruim_max_elektrisch": RUIM_EL,
+           "camper_modellen": [m["naam"] for m in CFG["modellen"]],
+           "ev_alle": {"aan": EV.get("aan", True), "min": EV_MIN, "max": EV_MAX, "per_bron": EV_PER_BRON, "opslag": VERBRUIK_OPSLAG, "minuten": LAAD_MIN}, "thuis": CFG.get("thuis", {}).get("naam", ""), "bronnen": bronstatus, "rdw_gevonden": len(rdw), "kentekens": len(kentekens),
            "auto": sorted(uniek.values(), key=lambda a: a["prijs"])}
     pad.write_text(json.dumps(uit, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{sum(a.get('online', True) for a in uit['auto'])} online, {sum(not a.get('online', True) for a in uit['auto'])} offline, bronnen: {bronstatus}, kentekens: {len(kentekens)}, RDW: {len(rdw)}")
