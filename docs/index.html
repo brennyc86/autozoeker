@@ -292,7 +292,7 @@ const rng=(x,u="",d=0)=>{if(x==null)return "";const f=v=>(+v).toLocaleString("nl
 function evRegel(a){const e=a.ev;if(!e)return "";const d=[];
   if(e.accu)d.push(`🔋 <b>${rng(e.accu," kWh",1)}</b>`);
   if(e.dc)d.push(`⚡ max <b>${rng(e.dc," kW")}</b> DC${e.poort?" ("+esc(e.poort)+")":""}`);
-  if(e.radius)d.push(`🛣 <b>${rng(e.radius," km")}</b> <span class="meta">${/WLTP/.test(e.radius_bron)?"WLTP":/NEDC/.test(e.radius_bron)?"NEDC":esc(e.radius_bron)}</span>`);
+  if(e.radius)d.push(`🛣 <b>${rng(e.radius," km")}</b> <span class="meta">${/WLTP/.test(e.radius_bron)?"WLTP":/NEDC/.test(e.radius_bron)?"NEDC (oude norm)":/advertentie/.test(e.radius_bron)?"volgens advertentie":"geschat"}</span>`);
   if(e.geen_dc===true)d.push(`⏱ <b style="color:var(--slecht)">kan niet snelladen (DC)</b>`);
   else if(e.km5)d.push(`⏱ <b>+${rng(e.km5," km")}</b> per 5 min snelladen${e.geen_dc==="deels"?' <span class="meta">(als hij DC heeft)</span>':""}`);
   if(!d.length)return "";
@@ -421,7 +421,8 @@ function dashboard(mp){
   grafiek("c1",{type:"bar",data:{labels:lab,datasets:used.map(b=>({label:b[1],backgroundColor:b[2],data:grens.slice(0,-1).map((g,i)=>d.filter(a=>brstCat(a)===b[0]&&a.prijs>=g&&a.prijs<grens[i+1]).length)}))},
     options:{scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:"aantal"}}},plugins:{legend:{position:"bottom"}}}});
   // 2 per model
-  const mods=[...new Set(d.map(a=>a.model))].sort();
+  const telM={};d.forEach(a=>telM[a.model]=(telM[a.model]||0)+1);
+  const mods=Object.keys(telM).sort((x,y)=>telM[y]-telM[x]).slice(0,25).sort((x,y)=>x.localeCompare(y,"nl"));   // hooguit 25 modellen (de meest aangebodene)
   grafiek("c2",{type:"bar",data:{labels:mods,datasets:[{label:"goedkoopste",backgroundColor:"#d8c48e",data:mods.map(m=>Math.min(...d.filter(a=>a.model===m).map(a=>a.prijs)))},{label:"mediaan",backgroundColor:"#7fc59a",data:mods.map(m=>med(d.filter(a=>a.model===m).map(a=>a.prijs)))}]},
     options:{indexAxis:"y",scales:{x:{title:{display:true,text:"€"}}},plugins:{legend:{position:"bottom"}}}});
   // 3 prijs tegen bouwjaar

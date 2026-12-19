@@ -349,7 +349,7 @@ def as_item(l, modelnaam):
     jr = re.search(r"(\d{4})", det.get("Bouwjaar", ""))
     a = {
         "bron": "AutoScout24", "id": "as-" + l["id"], "model": modelnaam,
-        "titel": f'{v.get("make","")} {v.get("model","")} {v.get("modelVersionInput") or ""}'.strip(),
+        "titel": f'{v.get("make") or ""} {v.get("model") or ""} {v.get("modelVersionInput") or ""}'.strip(),
         "prijs": l["price"]["priceRaw"], "vraagprijs": l["price"]["priceRaw"],
         "prijs_twijfel": l["price"]["priceRaw"] < 100, "prijstype": "vast",
         "jaar": int(jr.group(1)) if jr else 0, "km": int(km or 0), "brandstof": v.get("fuel", ""),
@@ -421,7 +421,8 @@ EV_PER_BRON = EV.get("max_per_bron", 700)
 EV_ROMMEL = re.compile(r"lease ?-?(?:ter )?overname|leaseovername|overname lease|private ?lease|financial ?lease|gevraagd|gezocht|"
                        r"inkoop|e-?step|scooter|golfkar|golf ?car|heftruck|spykstaal|goupil|stint|\bkart\b|\bquad\b|brommobiel|"
                        r"onderdelen|demontage|\bverhuur\b|abonnement|scootmobiel|\b45 ?km|\bami\b|twizy|bir[oò]\b|carver|econelo|"
-                       r"aixam|ligier|microcar|estrima|caravan|wohnm|\bregis\b|^overig|tuk-?tuk|per maand|\bp/m\b|\bp\.m\.", re.I)
+                       r"aixam|ligier|microcar|estrima|caravan|wohnm|\bregis\b|^overig|tuk-?tuk|per maand|\bp/m\b|\bp\.m\.|"
+                       r"\brocks\b|silence s0|topolino|microlino|jinpeng|linktour|gappy|triple dutch|bontu|mobilize duo|\bpacta\b|\bflinc\b", re.I)
 MERK_NAAM = {"mercedes-benz": "Mercedes-Benz", "bmw": "BMW", "mg": "MG", "byd": "BYD", "ds": "DS", "vw": "Volkswagen",
              "citroen": "Citroën", "kia": "Kia", "mini": "MINI", "smart": "smart", "cupra": "Cupra", "jac": "JAC",
              "lynk-co": "Lynk & Co", "xpeng": "XPENG", "gwm": "GWM", "kgm": "KGM", "ssangyong": "SsangYong"}
@@ -433,7 +434,7 @@ def modelnaam_ev(merk, model, titel):
     for m in CFG["modellen"]:
         if all(w in t for w in m["mp"].split() if w not in ("citroen", "peugeot", "opel")):
             return m["naam"]
-    if not model or model.lower().startswith("overige"):
+    if not model or model.lower().startswith(("overige", "none")):
         w = titel.split()
         model = w[1] if len(w) > 1 and w[0].lower() == merk.lower() else (w[0] if w else "")
     return f"{merk} {model}".strip()
@@ -492,11 +493,11 @@ def as_alle_ev():
                 return
             for l in pp.get("listings", []):
                 v = l["vehicle"]
-                merk = v.get("make", "")
-                if l["location"].get("countryCode") != "NL" or len(uit) >= EV_PER_BRON or \
-                        EV_ROMMEL.search(f'{merk} {v.get("model","")} {v.get("modelVersionInput") or ""}'):
+                merk, mdl = v.get("make") or "", v.get("model") or ""
+                titel = f'{merk} {mdl} {v.get("modelVersionInput") or ""}'
+                if l["location"].get("countryCode") != "NL" or len(uit) >= EV_PER_BRON or EV_ROMMEL.search(titel):
                     continue
-                a = as_item(l, modelnaam_ev(merk, v.get("model", ""), f'{merk} {v.get("model","")} {v.get("modelVersionInput") or ""}'))
+                a = as_item(l, modelnaam_ev(merk, mdl, titel))
                 a["merk"], a["ronde"] = merk, "ev"
                 if atype == "X":
                     a["soort"] = "bus"
@@ -552,7 +553,8 @@ TWEELING = [("opel", r"combo", "peugeot", "epartner"), ("fiat", r"dobl", "peugeo
             ("citroen", r"berlingo", "citroen", "eberlingo"), ("peugeot", r"rifter", "peugeot", "erifter"),
             ("toyota", r"proace ?city", "toyota", "proacecity"), ("citroen", r"spacetourer", "citroen", "ejumpy"),
             ("peugeot", r"traveller", "peugeot", "etraveller"), ("mercedesbenz", r"vito", "mercedesbenz", "evito"),
-            ("nissan", r"nv ?200", "nissan", "env200"), ("kia", r"niro", "kia", "eniro"), ("kia", r"soul", "kia", "esoul")]
+            ("nissan", r"nv ?200", "nissan", "env200"), ("kia", r"niro", "kia", "eniro"), ("kia", r"soul", "kia", "esoul"),
+            ("mg", r"\bzs\b", "mg", "zsev"), ("mercedesbenz", r"\bb[ -]?(?:250|klasse|electric)", "mercedesbenz", "b250e")]
 VERBRUIK_OPSLAG = 1.25          # snelweg (± 120 km/u) t.o.v. WLTP-/gemiddeld verbruik
 LAAD_MIN = 5                    # minuten snelladen
 
@@ -607,6 +609,9 @@ def zoek_specs(a, kwh_hint):
     delen = [w for w in re.split(r"[\s|/,;:()*]+", tekst) if w]
     starts = {norm("".join(delen[i:i + 4])) for i in range(len(delen))}      # familie moet aan het begin van een woord staan
     hit = [f for f in fams if f and any(st.startswith(f) for st in starts)]
+    if not hit:     # elektrische versie zonder 'e' in de naam: 'Golf' -> e-Golf, '208' -> e-208, 'Corsa' -> Corsa-e, '500' -> 500e
+        kaal = lambda f: f[1:] if f.startswith("e") else f[:-1] if f.endswith("e") else ""
+        hit = [f for f in fams if len(kaal(f)) >= 3 and any(st.startswith(kaal(f)) for st in starts)]
     cands, via = [], ""
     if hit:
         cands = fams[max(hit, key=len)]
