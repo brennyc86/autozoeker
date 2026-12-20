@@ -18,7 +18,7 @@ label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--zach
 select,input[type=search],input[type=number]{padding:7px;border:1px solid var(--rand);border-radius:6px;background:var(--bg);color:var(--tekst);font:inherit}
 .vink{flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--tekst)}
 .tel{margin:8px 0;color:var(--zacht);font-size:13px}
-.lijst{display:grid;gap:10px}
+.lijst{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .auto{display:grid;grid-template-columns:120px 1fr auto;gap:12px;background:var(--kaart);border:1px solid var(--rand);border-radius:10px;padding:10px;text-decoration:none;color:inherit}
 .auto:hover{border-color:var(--accent)}
 .fotokol{display:flex;flex-direction:column;gap:4px;align-items:stretch}.bak{font-size:.78rem;font-weight:700;text-align:center;border-radius:5px;padding:2px 4px;background:var(--rand);color:var(--tekst,inherit)}.bak.automaat{background:var(--goed);color:#10261a}.bak.onb{font-weight:400;opacity:.6}
@@ -26,21 +26,21 @@ select,input[type=search],input[type=number]{padding:7px;border:1px solid var(--
 .titel{font-weight:600;margin-bottom:3px}
 .meta{color:var(--zacht);font-size:13px}
 .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.b{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--rand);white-space:nowrap}
+.b{font-size:11px;padding:2px 7px;border-radius:12px;border:1px solid var(--rand)}
 .b.goed{color:var(--goed);border-color:var(--goed)}.b.slecht{color:var(--slecht);border-color:var(--slecht)}.b.let{color:var(--let);border-color:var(--let)}.b.nw{background:var(--accent);color:var(--op-accent);border-color:var(--accent)}
 .prijs{text-align:right;font-weight:700;font-size:19px;white-space:nowrap}
 .prijs small{display:block;font-weight:400;color:var(--zacht);font-size:11px}
 .tekst{font-size:12px;color:var(--zacht);margin-top:5px}
 a.ook{font-size:12px;color:var(--accent)}
 .auto{display:block;padding:0}
-.rij{display:grid;grid-template-columns:120px 1fr auto;gap:12px;padding:10px}
+.rij{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;padding:10px}
 .titel a{color:inherit;text-decoration:none}.titel a:hover{color:var(--accent);text-decoration:underline}
 .knop{background:none;border:0;border-top:1px solid var(--rand);width:100%;padding:7px;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;border-radius:0 0 10px 10px}
 .det{border-top:1px solid var(--rand);padding:10px 12px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));font-size:13px}
 .det h4{margin:0 0 5px;font-size:13px}.det table{border-collapse:collapse;width:100%}.det td{padding:2px 0;vertical-align:top}.det td:first-child{color:var(--zacht);padding-right:10px;white-space:nowrap}
 .det ul{margin:0;padding-left:18px}
 .bod{background:var(--bg);border:1px solid var(--let);border-radius:6px;padding:5px 8px;font-size:12px;margin-top:6px}
-@media(max-width:600px){.rij{grid-template-columns:90px 1fr}.foto{width:90px;height:70px}.prijs{grid-column:1/-1;text-align:left}}
+@media(max-width:600px){.det td:first-child{white-space:normal;width:42%}.rij{grid-template-columns:90px minmax(0,1fr)}.foto{width:90px;height:70px}.prijs{grid-column:1/-1;text-align:left}}
 .sync{background:var(--kaart);border:1px solid var(--rand);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:13px}.sync input{padding:6px;border:1px solid var(--rand);border-radius:6px;background:var(--bg);color:var(--tekst);width:min(320px,100%)}
 .stem{display:flex;gap:6px;align-items:center;margin-top:6px}.stem button{border:1px solid var(--rand);background:var(--bg);border-radius:99px;padding:3px 10px;cursor:pointer;font-size:14px;color:var(--tekst)}
 .stem button.on{border-color:var(--accent);background:var(--accent);color:var(--op-accent)}.reden{font-size:12px;color:var(--zacht)}
@@ -308,7 +308,7 @@ function evRegel(a){const e=a.ev;if(!e)return "";const d=[];
   if(e.spec&&!e.zeker)d.push('<span class="meta">uitvoering onzeker</span>');
   return `<div class="evr">${d.map(x=>`<span>${x}</span>`).join("")} <button class="info" type="button" data-uitleg="1" title="Hoe berekend?">ⓘ</button></div>`}
 function accuBadges(a){const i=a.accu_info;if(!i||!a.ev)return [];const b=[],bewijs=i.soh||i.goed;
-  if(i.defect)b.push('<span class="b slecht">⚠ advertentie meldt een accu- of laadprobleem</span>');
+  if(i.defect)b.push('<span class="b slecht">⚠ advertentie meldt iets met accu, laden of bereik</span>');
   if(i.goedkoop)b.push(`<span class="b slecht">⚠ opvallend goedkoop${i.defect?"":bewijs?": laat de accu controleren":": niets over de accustaat gevonden, laat de accu onafhankelijk controleren"}</span>`);
   if(i.bezit==="huur")b.push('<span class="b slecht" title="De accu hoort niet bij de prijs: je betaalt huur per maand of koopt hem apart over">huuraccu: accu niet bij de prijs</span>');
   else if(i.bezit==="beide")b.push('<span class="b let">koop- of huuraccu onduidelijk</span>');
