@@ -61,6 +61,8 @@ nav.tabs{display:flex;gap:6px;margin:10px 0}nav.tabs button{border:1px solid var
 @media(max-width:600px){.grid2{grid-template-columns:1fr}}
 .evr{margin:4px 0 2px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.evr b{color:#5fd0ff}.evr .meta{font-size:12px}.gewoon{border:1px dashed var(--let);border-radius:6px;padding:0 6px}.evr .gewoon b{color:var(--let)}
 .info{background:none;border:1px solid var(--rand);border-radius:99px;color:var(--accent);cursor:pointer;font-size:12px;padding:0 6px;line-height:18px}
+.gk{display:inline-flex;flex-wrap:wrap;gap:4px 10px;background:none;border:1px solid var(--rand);border-radius:8px;color:var(--tekst);font:inherit;font-size:13px;padding:4px 9px;cursor:pointer;text-align:left}.gk b{font-size:15px}.gk .hg{color:var(--goed)}.gk .md{color:var(--let)}.gk .lg{color:var(--slecht)}
+.gv{border-top:1px solid var(--rand);padding:10px 12px;font-size:13px}.gv h4{margin:8px 0 4px}.gv table,.gt table{border-collapse:collapse;width:100%}.gv td{padding:4px 8px 4px 0;border-bottom:1px solid var(--rand);vertical-align:top;overflow-wrap:anywhere}.gv td:first-child{color:var(--zacht);width:32%}.gv a{color:var(--accent)}.gv .sch{color:var(--let)}.gt{overflow-x:auto;font-size:12px}.gt td,.gt th{text-align:left;padding:3px 8px 3px 0;border-bottom:1px solid var(--rand)}
 .evknop{background:var(--bg);border:1px solid #5fd0ff;color:#5fd0ff;border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--zacht)}
 </style>
@@ -89,7 +91,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:v
     <label>APK minimaal nog geldig<select id="apkmin"><option value="">maakt niet uit</option><option value="0">niet verlopen</option><option value="3">≥ 3 maanden</option><option value="6">≥ 6 maanden</option><option value="9">≥ 9 maanden</option><option value="10">≥ 10 maanden</option><option value="11">≥ 11 maanden</option><option value="12">≥ 12 maanden</option></select></label>
     <label>Max. afstand vanaf <span id="thuisnaam">thuis</span> (km, hemelsbreed)<input type="number" id="maxafst" placeholder="geen limiet" step="25"></label>
     <label>Max. km<input type="number" id="maxkm" placeholder="geen limiet" step="10000"></label>
-    <label>Sorteer<select id="sort"><option value="prijs">Prijs (laag → hoog)</option><option value="km">Kilometers (laag → hoog)</option><option value="jaar">Bouwjaar (nieuw → oud)</option><option value="geplaatst">Nieuwst geplaatst (advertentiedatum)</option><option value="geplaatstoud">Langst geplaatst (oudste eerst)</option><option value="nieuw">Nieuwst gevonden door zoeker</option><option value="afstand">Afstand (dichtbij → ver)</option><option value="apk">APK (langst geldig)</option><option value="bod">Hoogste bod (hoog → laag)</option><option value="radius">🔌 Actieradius (groot → klein)</option><option value="km5">🔌 Laden: km per 5 min (veel → weinig)</option><option value="min120">🔌 Koffiestop: 120 km erbij (snel → langzaam)</option><option value="accu">🔌 Accu kWh (groot → klein)</option></select></label>
+    <label>Sorteer<select id="sort"><option value="prijs">Prijs (laag → hoog)</option><option value="km">Kilometers (laag → hoog)</option><option value="jaar">Bouwjaar (nieuw → oud)</option><option value="geplaatst">Nieuwst geplaatst (advertentiedatum)</option><option value="geplaatstoud">Langst geplaatst (oudste eerst)</option><option value="nieuw">Nieuwst gevonden door zoeker</option><option value="afstand">Afstand (dichtbij → ver)</option><option value="apk">APK (langst geldig)</option><option value="bod">Hoogste bod (hoog → laag)</option><option value="radius">🔌 Actieradius (groot → klein)</option><option value="km5">🔌 Laden: km per 5 min (veel → weinig)</option><option value="min120">🔌 Koffiestop: 120 km erbij (snel → langzaam)</option><option value="accu">🔌 Accu kWh (groot → klein)</option><option value="duik">🤿 Cijfer duikauto (hoog → laag)</option><option value="kamp">⛺ Cijfer campeerauto (hoog → laag)</option></select></label>
     <div>
       <label class="vink"><input type="checkbox" id="liked"> 👍 alleen gelikete auto's</label>
       <label class="vink"><input type="checkbox" id="disl"> 👎 toon ook gedislikete</label>
@@ -116,6 +118,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:v
     <p class="meta"><b>Voorbeeld Opel Corsa-e</b> (46 kWh, max. 100 kW): in het snelle deel laadt hij gemiddeld ± 87 kW. 5 minuten is dan 87 × 5/60 = 7,3 kWh, dus 16% van de accu (± 1/6). Op de snelweg verbruikt hij ± 20 kWh per 100 km, dus dat is ± 37 km. Vergelijk dat met de ± 212 km op de snelweg, niet met de 330 km van de fabriek.</p>
     <p class="meta"><b>🐢 Gewoon laden</b> is laden aan een gewone laadpaal of thuis (AC). We gaan uit van een paal die het maximum van de auto kan geven, met 10% verlies. Een stopcontact (2,3 kW) geeft nog minder; dat staat bij de details. Bij een deel van de modellen, vooral oudere, klopt het AC-vermogen in de bron niet of ontbreekt het. Daar hebben we het <b>zelf ingevuld uit modelkennis</b>; er staat dan “geschat” bij.</p>
     <p class="meta">In het echt laadt een auto langzamer bij kou, een (bijna) volle accu, een versleten accu (let op de SOH in de advertentie) of een zwakke laadpaal. Oudere modellen zoals de Nissan Leaf en e-NV200 hebben een CHAdeMO-stekker; die zit niet op elke snellader. Renault Kangoo Z.E., ZOE vóór 2020 en smart ED/EQ kunnen helemaal niet DC-snelladen.</p></details>
+  <details class="sync" id="guitleg"><summary>ⓘ Rapportcijfers duikauto en campeerauto: hoe berekend, en alle modellen</summary><div id="gregel"></div></details>
   <section id="s-lijst" class="sectie on">
   <div id="overzicht"></div>
   <div id="aanvultekst"></div>
@@ -134,7 +137,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:v
     <div class="box"><h3>Hoe ver buiten je budget? Per brandstof</h3><div style="overflow-x:auto" id="brsttabel"></div></div>
   </section>
 </main>
-<footer>Bronnen: Marktplaats, AutoScout24, <a href="https://opendata.rdw.nl" target="_blank" rel="noopener">RDW open data</a>. Accu- en laadgegevens: <a href="https://github.com/KilowattApp/open-ev-data" target="_blank" rel="noopener">Open EV Data</a> (MIT-licentie, © Tijs Teulings / Kilowatt).</footer>
+<footer>Bronnen: Marktplaats, AutoScout24, <a href="https://opendata.rdw.nl" target="_blank" rel="noopener">RDW open data</a>. Accu- en laadgegevens: <a href="https://github.com/KilowattApp/open-ev-data" target="_blank" rel="noopener">Open EV Data</a> (MIT-licentie, © Tijs Teulings / Kilowatt). Geschiktheid als duik- en campeerauto: Parkers, QUQUQ, EV Database en ClimAir; links staan bij elk gegeven.</footer>
 <script>
 const $=id=>document.getElementById(id);
 let data=null;
@@ -340,6 +343,40 @@ function evDetail(a){const e=a.ev;if(!e)return "";
   ${tr("Stopcontact (2,3 kW), per 5 min",e.km5_stop?"± "+rng(e.km5_stop," km",1):"")}
   ${tr("Gegevens van",(e.spec||[]).join("; ")+(e.tweeling?" (technisch tweelingmodel)":""))}${tr("Let op",e.noot)}</table>
   <p class="meta">Schatting; zie ⓘ voor de berekening. Accuslijtage (SOH) staat soms in de advertentie.</p></div>`}
+// ---------- geschiktheid als duik- en campeerauto (rekenregel: geschiktheid.py)
+const gMod=a=>(data.geschikt&&a.gid&&data.geschikt.modellen[a.gid])||{};
+const c1=x=>x.toLocaleString("nl-NL",{minimumFractionDigits:1,maximumFractionDigits:1});
+const gKl=c=>c>=7?"hg":c>=5.5?"md":"lg";
+const gSch=(m,k)=>m[k]!==undefined&&m[k+"_bron"]<50;
+const gC=(m,k)=>m[k]===undefined?'<span class="meta">geen cijfer</span>':`<b class="${gKl(m[k])}">${c1(m[k])}</b>${gSch(m,k)?' <span class="meta">geschat</span>':""}`;
+function gRegel(a){if(!a.ev||!data.geschikt)return "";
+  if(!a.gid)return a.g_geen?`<div class="meta" style="margin:4px 0">🤿⛺ geen cijfer: ${a.g_geen==="opbouw"?"afwijkende opbouw (koel-, laad- of bakwagen)":"dit model is nog niet bekeken"}</div>`:"";
+  const m=gMod(a);
+  return `<div style="margin:5px 0"><button class="gk" type="button" data-g="${esc(a.id)}" aria-expanded="false"><span>🤿 duikauto ${gC(m,"duik")}</span><span>⛺ campeerauto ${gC(m,"kamp")}</span><span class="pl">▾</span></button></div>`}
+const gMaat=v=>v==null||(Array.isArray(v)&&v[0]==null)?null:Array.isArray(v)?(v[0]===v[1]?v[0]:v[0]+"–"+v[1])+" cm":v+" cm";
+const gWoord={ja:"ja",ombouw:"ja, na ombouw",beperkt:"beperkt",twijfel:"twijfel, zelf nameten",nee:"nee"};
+function gRij(naam,f,maat){const w=maat?gMaat(f.v):gWoord[f.v],b=f.b&&data.geschikt.bronnen[f.b];
+  return `<tr><td>${naam}</td><td><b>${maat&&w&&!b?"± ":""}${w||"onbekend"}</b>${f.t?" · "+esc(f.t):""} ${w?(b?`<a href="${esc(b[1])}" target="_blank" rel="noopener">bron: ${esc(b[0])}</a>`:'<span class="sch">(schatting)</span>'):""}</td></tr>`}
+function gVerslag(a){const m=gMod(a),g=m.g,h=g.hoogte.v,s=g.slaap.v,nu=g.hoogte.b?"":"naar schatting ";
+  const d=h==null?"We weten de binnenhoogte niet, dus geen cijfer.":`Binnen is hij ${nu}${h} cm hoog. `+(h>=180?"Een natpak kan er in de volle lengte hangen.":h>=150?"Een natpak kan er bijna in de volle lengte hangen.":h>=100?`Een natpak kan dubbel over een brede hanger hangen${h>=108&&h<=118?", vergelijkbaar met een Kangoo van 2008–2021 (113 cm)":""}, niet in de volle lengte.`:"Dat is te laag om een natpak vrij te laten hangen, ook dubbel.")+(g.rek.v==="ja"?" Een kledingrek kan.":g.rek.v==="nee"?" Een kledingrek kan niet.":" Een kledingrek past nauwelijks.");
+  const k=s==null?"We weten niet of er een bed van 185 x 100 cm in past, dus geen cijfer.":s==="ja"?"Een vaste, vlakke slaapplek van minstens 185 x 100 cm kan.":s==="ombouw"?"Een slaapplek van minstens 185 x 100 cm kan, maar bij een bestelversie moet eerst het tussenschot eruit.":s==="twijfel"?`De slaapplek zit zo dicht bij 185 x 100 cm (of is zo laag) dat je zelf moet meten. Daarom is het cijfer hooguit ${c1(4.5)}.`:`Een vlakke slaapplek van 185 x 100 cm past niet. Dat is een harde eis, dus het cijfer is hooguit ${c1(3)}.`;
+  return `<div class="gv"><div><b>${esc(m.naam)}</b> <span class="meta">(bouwjaar ${m.van}${m.tot>2026?" en later":"–"+m.tot}). Dit gaat over het model, niet over deze ene auto: meet altijd zelf na.</span></div>
+  <h4>🤿 Duikauto: ${m.duik===undefined?"geen cijfer":c1(m.duik)}</h4><p class="meta">${d}${m.duik!==undefined?` ${m.duik_bron}% van dit cijfer komt uit een bron, de rest is geschat.`:""}</p>
+  <table>${gRij("Binnenhoogte",g.hoogte,1)}${gRij("Kledingrek",g.rek)}${gRij("Windgeleiders te koop (raam op een kier)",g.wind)}
+  <tr><td>Vocht automatisch afvoeren</td><td><b>niet bekend</b> · De elektrische airco of verwarming droogt de lucht wel, als die stilstaand aan blijft. <span class="sch">(schatting)</span></td></tr></table>
+  <h4>⛺ Campeerauto: ${m.kamp===undefined?"geen cijfer":c1(m.kamp)}</h4><p class="meta">${k}${m.kamp!==undefined?` ${m.kamp_bron}% van dit cijfer komt uit een bron, de rest is geschat.`:""}</p>
+  <table>${gRij("Slaapplek 185 x 100 cm",g.slaap)}${gRij("Lengte laadvloer",g.lengte,1)}${gRij("Breedte",g.breedte,1)}${gRij("Bed overdag opbergen",g.bed)}${gRij("Mini-keuken en wc",g.keuken)}${gRij("230 V uit de accu",g.stroom)}${gRij("Verwarming of airco in nachtstand",g.nacht)}${gRij("Al tot camper omgebouwd",g.ombouw)}</table>
+  <p class="meta"><button class="info" type="button" data-guitleg="1">ⓘ hoe komt het cijfer tot stand?</button></p></div>`}
+function gUitleg(){const G=data.geschikt;if(!G)return;const n={};data.auto.forEach(a=>{if(a.gid&&a.online!==false)n[a.gid]=(n[a.gid]||0)+1});
+  const M=Object.entries(G.modellen).sort((x,y)=>(y[1].kamp??-1)-(x[1].kamp??-1)||(y[1].duik??-1)-(x[1].duik??-1));
+  $("gregel").innerHTML=`<p class="meta">De cijfers gaan over het <b>model en het bouwjaar</b>, niet over één advertentie. Elk onderdeel krijgt punten van 0 tot 10 en telt mee voor een vast percentage. Wat we niet weten, telt niet mee. Is minder dan 60% bekend, of weten we niet of er een bed in past, dan geven we geen cijfer. Het laagste cijfer is een 1.</p>
+  <p class="meta"><b>🤿 Duikauto</b>: binnenhoogte ${G.duik.hoogte}%, kledingrek ${G.duik.rek}%, vocht ${G.duik.wind}%. Hoogte: 60 cm = 1, 90 cm = 4, 113 cm (Kangoo 2008–2021) = 7,5, 135 cm = 9, 150 cm of meer = 10. Kledingrek: ja = 10, beperkt = 3, nee = 0. Vocht: zijn er windgeleiders te koop, dan een 8; geen 10, want we kennen geen auto die zichzelf automatisch droog houdt. Onder 100 cm binnenhoogte is het cijfer hooguit een 4.</p>
+  <p class="meta"><b>⛺ Campeerauto</b>: slaapplek ${G.kamp.slaap}%, hoogte om te zitten ${G.kamp.zit}%, keuken en wc ${G.kamp.keuken}%, bed opbergen ${G.kamp.bed}%, 230 V ${G.kamp.stroom}%, al omgebouwd ${G.kamp.ombouw}%, nachtstand ${G.kamp.nacht}%. Ja = 10, ja na ombouw = 8, beperkt = 5, twijfel = 4, nee = 0. Hoogte: 70 cm = 1, 100 cm = 4, 113 cm = 6, 140 cm = 8,5, 180 cm = 10.</p>
+  <p class="meta"><b>Harde eis:</b> past er geen vlakke slaapplek van 185 x 100 cm in (met minstens 70 cm hoogte), dan is het campeercijfer hooguit een 3. Scheelt het bij een geschatte maat minder dan 10 cm in de lengte of 5 cm in de breedte of hoogte, dan is het “twijfel” en hooguit een 4,5.</p>
+  <p class="meta"><b>Waar komt het vandaan?</b> Laadruimtematen van busjes: Parkers. Passende bedden: de modellenlijst van campingbox-maker QUQUQ; die gaat over de carrosserie, niet speciaal over de elektrische versie. 230 V-uitgang: EV Database. Windgeleiders: catalogus van ClimAir. De <b>binnenmaten van personenauto's, het kledingrek, het opbergen van het bed en de plek voor een keuken zijn schattingen</b>; dat staat er per regel bij. “Geschat” achter een cijfer betekent dat meer dan de helft een schatting is.</p>
+  <p class="meta">Een oven op 230 V kan ook zonder stopcontact uit de rijaccu: met een losse accu en omvormer van ± 2 kW. Dat telt hier niet mee.</p>
+  <div class="gt"><table><tr><th>Model</th><th>Bouwjaar</th><th>Duik</th><th>Kamp</th><th>Te koop</th></tr>${M.map(([i,m])=>`<tr><td>${esc(m.naam)}</td><td>${m.van}–${m.tot>2026?"nu":m.tot}</td><td>${gC(m,"duik")}</td><td>${gC(m,"kamp")}</td><td>${n[i]||0}</td></tr>`).join("")}</table></div>`}
+document.addEventListener("click",ev=>{if(!ev.target.closest("[data-guitleg]"))return;const u=$("guitleg");u.open=true;u.scrollIntoView({behavior:"smooth",block:"start"})});
 const modelOK=(a,mo)=>mo===""||(mo==="__camper"?(data.camper_modellen||[]).includes(a.model):a.model===mo);
 function soortOK(a){const f=$("soortf").value;return !f||(a.soort||"personenauto")===f}
 function radOK(a){const m=+$("minrad").value;if(!m)return true;return a.ev&&a.ev.radius!=null&&lo(a.ev.radius)>=m}
@@ -379,7 +416,7 @@ function render(){
     }
   }
   $("aanvultekst").innerHTML=aanv;
-  l.sort((a,b)=>so==="prijs"?a.prijs-b.prijs:so==="km"?a.km-b.km:so==="afstand"?(a.afstand_km??9e9)-(b.afstand_km??9e9):so==="jaar"?b.jaar-a.jaar:so==="geplaatst"?plaatsTs(b)-plaatsTs(a):so==="geplaatstoud"?plaatsTs(a)-plaatsTs(b):so==="apk"?(b.apk||"").localeCompare(a.apk||""):so==="bod"?((b.hoogste_bod||{}).bedrag||0)-((a.hoogste_bod||{}).bedrag||0):so==="radius"?(lo(b.ev&&b.ev.radius)??-1)-(lo(a.ev&&a.ev.radius)??-1):so==="km5"?kmPer5(b)-kmPer5(a):so==="min120"?stopMin(a)-stopMin(b):so==="accu"?(lo(b.ev&&b.ev.accu)??-1)-(lo(a.ev&&a.ev.accu)??-1):(b.eerst_gezien>a.eerst_gezien?1:-1));
+  l.sort((a,b)=>so==="prijs"?a.prijs-b.prijs:so==="km"?a.km-b.km:so==="afstand"?(a.afstand_km??9e9)-(b.afstand_km??9e9):so==="jaar"?b.jaar-a.jaar:so==="geplaatst"?plaatsTs(b)-plaatsTs(a):so==="geplaatstoud"?plaatsTs(a)-plaatsTs(b):so==="apk"?(b.apk||"").localeCompare(a.apk||""):so==="bod"?((b.hoogste_bod||{}).bedrag||0)-((a.hoogste_bod||{}).bedrag||0):so==="radius"?(lo(b.ev&&b.ev.radius)??-1)-(lo(a.ev&&a.ev.radius)??-1):so==="km5"?kmPer5(b)-kmPer5(a):so==="min120"?stopMin(a)-stopMin(b):so==="duik"||so==="kamp"?(gMod(b)[so]??-1)-(gMod(a)[so]??-1)||a.prijs-b.prijs:so==="accu"?(lo(b.ev&&b.ev.accu)??-1)-(lo(a.ev&&a.ev.accu)??-1):(b.eerst_gezien>a.eerst_gezien?1:-1));
   $("tel").textContent=l.length+" auto's gevonden";
   $("lijst").innerHTML=l.map(a=>{
     const m=apkMnd(a.apk), badges=[], dagen=(nu-new Date(a.eerst_gezien))/864e5;
@@ -415,7 +452,7 @@ function render(){
       <div class="fotokol"><img class="foto" loading="lazy" src="${esc(a.foto)}" alt="" onerror="this.style.visibility='hidden'">${bakTekst(a)}</div>
       <div><div class="titel"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.titel)}</a></div>
         <div class="meta">${a.jaar||"?"} · ${a.km?a.km.toLocaleString("nl-NL")+" km":"km onbekend"} · ${esc(a.rdw&&a.rdw.brandstof||a.brandstof)} · ${esc(a.bron)}</div>
-        ${evRegel(a)}${plekregel(a)}<div class="badges">${badges.join("")}</div>${bod}
+        ${evRegel(a)}${gRegel(a)}${plekregel(a)}<div class="badges">${badges.join("")}</div>${bod}
         <div class="stem"><button class="${sv==="like"?"on":""}" data-v="like" data-k="${esc(a.id)}">👍</button><button class="${sv==="dislike"?"on":""}" data-v="dislike" data-k="${esc(a.id)}">👎</button>${vr.r?`<span class="reden">“${esc(vr.r)}”</span>`:""}</div>
         ${a.tekst?`<div class="tekst">${esc(a.tekst)}</div>`:""}${ook?`<div class="tekst">${ook}</div>`:""}</div>
       <div class="prijs ${a._boven>0?"boven":""}"><button class="prijsknop" data-p="${esc(a.id)}" title="Klik voor alle prijzen en biedingen">${a.prijs<100?"?":euro(a.prijs)}${pijl(a)}</button>${spark(a.prijshistorie||[],70,18)}<small>${esc(a.prijstype)}${a.btw==="excl"&&$("btwbij").checked?" · incl. BTW (€ "+a._p0.toLocaleString("nl-NL")+" excl.)":""}</small></div></div>
@@ -426,6 +463,11 @@ function render(){
     const kaart=b.closest(".auto"),bestaand=kaart.querySelector(".pov");
     if(bestaand){bestaand.remove();return}
     kaart.insertAdjacentHTML("beforeend",prijsoverzicht(data.auto.find(x=>x.id===b.dataset.p)))});
+  document.querySelectorAll(".gk").forEach(b=>b.onclick=()=>{
+    const kaart=b.closest(".auto"),r=kaart.querySelector(".gv");
+    b.setAttribute("aria-expanded",!r);b.querySelector(".pl").textContent=r?"▾":"▴";
+    if(r){r.remove();return}
+    kaart.querySelector(".rij").insertAdjacentHTML("afterend",gVerslag(data.auto.find(x=>x.id===b.dataset.g)))});
   document.querySelectorAll(".knop").forEach(b=>b.onclick=()=>{
     const open=b.nextElementSibling&&b.nextElementSibling.classList.contains("det");
     if(open){b.nextElementSibling.remove();b.textContent=b.textContent.replace("▴","▾");return;}
@@ -475,12 +517,12 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-uitleg]"
 function zetEV(aan){
   BRST.forEach(b=>$("b_"+b[0]).checked=aan?b[0]==="elektrisch":true);
   if(aan){$("maxp").value=(data&&data.ev_alle&&data.ev_alle.max)||15000;$("grijs").checked=true;$("aanvul").checked=false;$("model").value=""}
-  else{$("maxp").value=1000;$("grijs").checked=false;$("aanvul").checked=true;$("soortf").value="";$("model").value="__camper";$("minrad").value="";if(/^(radius|km5|accu|min120)$/.test($("sort").value))$("sort").value="prijs"}
+  else{$("maxp").value=1000;$("grijs").checked=false;$("aanvul").checked=true;$("soortf").value="";$("model").value="__camper";$("minrad").value="";if(/^(radius|km5|accu|min120|duik|kamp)$/.test($("sort").value))$("sort").value="prijs"}
   bewaarInst();if(data)render()}
 $("evknop").onclick=()=>zetEV(true);$("campknop").onclick=()=>zetEV(false);
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".sectie").forEach(x=>x.classList.toggle("on",x.id==="s-"+tab));if(data)render()});
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{
-  data=d; $("thuisnaam").textContent=d.thuis||"thuis";
+  data=d; gUitleg(); $("thuisnaam").textContent=d.thuis||"thuis";
   if(d.camper_modellen)$("model").add(new Option("🚐 alleen de camper-modellen","__camper"));
   [...new Set(d.auto.map(a=>a.model))].sort((x,y)=>x.localeCompare(y,"nl")).forEach(m=>$("model").add(new Option(m,m)));
   const t=new Date(d.bijgewerkt);

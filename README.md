@@ -31,3 +31,11 @@ Alleen de afgeleide gegevens opnieuw uitrekenen, zonder iets op te halen: `pytho
 `goedkoop_deel_van_mediaan` × de mediaan van hetzelfde model met dezelfde accu. De volledige advertentietekst wordt doorzocht
 op huur-/koopaccu, SOH en gemelde problemen (`accu_uit_tekst()`); per run worden `accu_teksten_per_run` oudere advertenties
 alsnog gelezen. Het blijft tekstherkenning: de advertentie zelf is leidend.
+
+## Rapportcijfers duikauto en campeerauto
+
+`geschiktheid.json` bevat per model en bouwjaar de gegevens (`v` = waarde, `b` = bron, `t` = toelichting; zonder `b` is het een
+schatting). `geschiktheid.py` koppelt advertenties aan een modelrij (eerste passende rij wint) en rekent de cijfers uit; de uitleg op
+de site (`gUitleg()` in `docs/index.html`) beschrijft dezelfde regels, dus pas ze samen aan. Harde eis: geen slaapplek van
+185 x 100 cm = campeercijfer hooguit 3. Minder dan 60% bekend of slaapplek onbekend = geen cijfer.
+Bronnen: Parkers (laadruimtematen), QUQUQ (passend bed), EV Database (230 V-uitgang), ClimAir (windgeleiders).

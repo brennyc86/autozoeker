@@ -2,6 +2,7 @@
 """Zoekt hoge personen-MPV's (Berlingo, Partner, Kangoo ...) op Marktplaats en AutoScout24,
 haalt per kenteken de RDW-gegevens op en schrijft docs/data.json. Alleen standaardbibliotheek."""
 import html, json, math, re, time, urllib.request, urllib.error, urllib.parse, datetime, pathlib, sys, unicodedata
+import geschiktheid
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "nl-NL,nl;q=0.9"}
@@ -999,11 +1000,12 @@ def verrijk(a):
     a["soort"] = soort(a)
     if elektrisch((a.get("rdw") or {}).get("brandstof") or a.get("brandstof")):
         a["ev"] = ev_info(a)
+        a["gid"], a["g_geen"] = geschiktheid.koppel(a)          # rij in geschiktheid.json, of waarom er geen cijfer is
 
 
 def kop():
     """Extra kopgegevens voor data.json."""
-    return {}
+    return {"geschikt": geschiktheid.regels()}
 
 
 def main():

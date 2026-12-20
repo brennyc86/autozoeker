@@ -1,0 +1,2716 @@
+{
+ "uitleg": "v = waarde, b = bron (sleutel in 'bronnen'; ontbreekt b, dan is het een schatting uit modelkennis), t = toelichting. Maten in cm. Rekenregel: geschiktheid.py",
+ "bronnen": {
+  "ququq": [
+   "QUQUQ, lijst van auto's waar hun kampeerbox in past (versie 04/2026)",
+   "https://ququq.info/wp-content/uploads/modellist.pdf"
+  ],
+  "climair": [
+   "ClimAir, catalogus windgeleiders",
+   "https://media.climair.de/CA_Produktkataloge/CA_Katalog.pdf"
+  ],
+  "pk_kangoo": [
+   "Parkers, laadruimtematen Renault Kangoo Z.E.",
+   "https://www.parkers.co.uk/vans-pickups/renault/kangoo/2011-ze-dimensions/"
+  ],
+  "pk_kangoo3": [
+   "Parkers, laadruimtematen Renault Kangoo E-Tech",
+   "https://www.parkers.co.uk/vans-pickups/renault/kangoo/2022-e-tech-dimensions/"
+  ],
+  "pk_b9": [
+   "Parkers, laadruimtematen Citroën Berlingo 2008-2018",
+   "https://www.parkers.co.uk/vans-pickups/citroen/berlingo/2008-dimensions/"
+  ],
+  "pk_k9": [
+   "Parkers, laadruimtematen Citroën e-Berlingo",
+   "https://www.parkers.co.uk/vans-pickups/citroen/berlingo/2021-e-berlingo-dimensions/"
+  ],
+  "pk_nv": [
+   "Parkers, laadruimtematen Nissan e-NV200",
+   "https://www.parkers.co.uk/vans-pickups/nissan/nv200/2014-e-nv200-dimensions/"
+  ],
+  "pk_caddy": [
+   "Parkers, laadruimtematen Volkswagen Caddy 2015-2020",
+   "https://www.parkers.co.uk/vans-pickups/volkswagen/caddy/2015-dimensions/"
+  ],
+  "pk_vito": [
+   "Parkers, laadruimtematen Mercedes eVito",
+   "https://www.parkers.co.uk/vans-pickups/mercedes-benz/vito/2020-evito-dimensions/"
+  ],
+  "pk_viv": [
+   "Parkers, laadruimtematen Vauxhall/Opel Vivaro-e",
+   "https://www.parkers.co.uk/vans-pickups/vauxhall/vivaro/2020-vivaro-e-dimensions/"
+  ],
+  "pk_master": [
+   "Parkers, laadruimtematen Renault Master Z.E.",
+   "https://www.parkers.co.uk/vans-pickups/renault/master/2018-ze-dimensions/"
+  ],
+  "pk_duc": [
+   "Parkers, laadruimtematen Fiat E-Ducato",
+   "https://www.parkers.co.uk/vans-pickups/fiat/ducato/2021-e-ducato-dimensions/"
+  ],
+  "pk_tge": [
+   "Parkers, laadruimtematen MAN TGE (diesel, zelfde carrosserie)",
+   "https://www.parkers.co.uk/vans-pickups/man/tge/2017-dimensions/"
+  ],
+  "pk_ed3": [
+   "Parkers, laadruimtematen Maxus e Deliver 3",
+   "https://www.parkers.co.uk/vans-pickups/maxus/e-deliver-3/2020-e-deliver-3-dimensions/"
+  ],
+  "evdb1802": [
+   "EV Database, Renault Kangoo E Tech Electric",
+   "https://ev-database.org/car/1802/Renault-Kangoo-E-Tech-Electric"
+  ],
+  "evdb1103": [
+   "EV Database, Peugeot Partner Tepee Electric",
+   "https://ev-database.org/car/1103/Peugeot-Partner-Tepee-Electric"
+  ],
+  "evdb1544": [
+   "EV Database, Opel Combo e Life 50 kWh",
+   "https://ev-database.org/car/1544/Opel-Combo-e-Life-50-kWh"
+  ],
+  "evdb1545": [
+   "EV Database, Opel Combo e Life XL 50 kWh",
+   "https://ev-database.org/car/1545/Opel-Combo-e-Life-XL-50-kWh"
+  ],
+  "evdb1117": [
+   "EV Database, Nissan e NV200 Evalia",
+   "https://ev-database.org/car/1117/Nissan-e-NV200-Evalia"
+  ],
+  "evdb1615": [
+   "EV Database, Mercedes Benz eVito Tourer Long 90 kWh",
+   "https://ev-database.org/car/1615/Mercedes-Benz-eVito-Tourer-Long-90-kWh"
+  ],
+  "evdb1600": [
+   "EV Database, Opel Vivaro e Combi M 50 kWh",
+   "https://ev-database.org/car/1600/Opel-Vivaro-e-Combi-M-50-kWh"
+  ],
+  "evdb1164": [
+   "EV Database, Renault Zoe ZE50 R110",
+   "https://ev-database.org/car/1164/Renault-Zoe-ZE50-R110"
+  ],
+  "evdb1019": [
+   "EV Database, Nissan LEAF 24 kWh",
+   "https://ev-database.org/car/1019/Nissan-LEAF-24-kWh"
+  ],
+  "evdb1106": [
+   "EV Database, Nissan LEAF 40 kWh",
+   "https://ev-database.org/car/1106/Nissan-LEAF-40-kWh"
+  ],
+  "evdb1319": [
+   "EV Database, Dacia Spring Electric",
+   "https://ev-database.org/car/1319/Dacia-Spring-Electric"
+  ],
+  "evdb1087": [
+   "EV Database, Volkswagen e Golf",
+   "https://ev-database.org/car/1087/Volkswagen-e-Golf"
+  ],
+  "evdb1270": [
+   "EV Database, Renault Twingo Electric",
+   "https://ev-database.org/car/1270/Renault-Twingo-Electric"
+  ],
+  "evdb1189": [
+   "EV Database, Volkswagen e Up",
+   "https://ev-database.org/car/1189/Volkswagen-e-Up"
+  ],
+  "evdb1285": [
+   "EV Database, Fiat 500e Hatchback 42 kWh",
+   "https://ev-database.org/car/1285/Fiat-500e-Hatchback-42-kWh"
+  ],
+  "evdb1241": [
+   "EV Database, Mazda MX 30",
+   "https://ev-database.org/car/1241/Mazda-MX-30"
+  ],
+  "evdb1201": [
+   "EV Database, MG ZS EV",
+   "https://ev-database.org/car/1201/MG-ZS-EV"
+  ],
+  "evdb1192": [
+   "EV Database, Opel Corsa e",
+   "https://ev-database.org/car/1192/Opel-Corsa-e"
+  ],
+  "evdb1168": [
+   "EV Database, Peugeot e 208",
+   "https://ev-database.org/car/1168/Peugeot-e-208"
+  ],
+  "evdb1132": [
+   "EV Database, Smart EQ fortwo coupe",
+   "https://ev-database.org/car/1132/Smart-EQ-fortwo-coupe"
+  ],
+  "evdb1134": [
+   "EV Database, Smart EQ forfour",
+   "https://ev-database.org/car/1134/Smart-EQ-forfour"
+  ],
+  "evdb1057": [
+   "EV Database, Hyundai IONIQ Electric",
+   "https://ev-database.org/car/1057/Hyundai-IONIQ-Electric"
+  ],
+  "evdb1068": [
+   "EV Database, BMW i3 94 Ah",
+   "https://ev-database.org/car/1068/BMW-i3-94-Ah"
+  ],
+  "evdb1012": [
+   "EV Database, Kia Soul EV",
+   "https://ev-database.org/car/1012/Kia-Soul-EV"
+  ],
+  "evdb1031": [
+   "EV Database, Tesla Model S 85",
+   "https://ev-database.org/car/1031/Tesla-Model-S-85"
+  ],
+  "evdb1177": [
+   "EV Database, Tesla Model 3 Standard Range Plus",
+   "https://ev-database.org/car/1177/Tesla-Model-3-Standard-Range-Plus"
+  ],
+  "evdb1028": [
+   "EV Database, Peugeot iOn",
+   "https://ev-database.org/car/1028/Peugeot-iOn"
+  ],
+  "evdb1051": [
+   "EV Database, Opel Ampera e",
+   "https://ev-database.org/car/1051/Opel-Ampera-e"
+  ],
+  "evdb1202": [
+   "EV Database, Volkswagen ID3 Pro",
+   "https://ev-database.org/car/1202/Volkswagen-ID3-Pro"
+  ],
+  "evdb1286": [
+   "EV Database, Citroen e C4",
+   "https://ev-database.org/car/1286/Citroen-e-C4"
+  ]
+ },
+ "modellen": [
+  {
+   "id": "kangoo2-maxi",
+   "naam": "Renault Kangoo Z.E. Maxi (lang)",
+   "van": 2011,
+   "tot": 2021,
+   "rx": "kangoo.*(maxi|l2\\b|l2h|lang\\b(?! ?apk))|maxi.*kangoo",
+   "niet": "e-?tech",
+   "g": {
+    "hoogte": {
+     "v": 113,
+     "b": "pk_kangoo"
+    },
+    "lengte": {
+     "v": [
+      186,
+      212
+     ],
+     "b": "pk_kangoo",
+     "t": "tot het tussenschot; laag bij de vloer langer"
+    },
+    "breedte": {
+     "v": 114,
+     "b": "pk_kangoo",
+     "t": "smalste opgegeven laadbreedte"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "kangoo3-l2",
+   "naam": "Renault Kangoo E-Tech (lang)",
+   "van": 2021,
+   "tot": 2035,
+   "rx": "kangoo.*(maxi|l2\\b|l2h|lang\\b(?! ?apk)|grand|\\bll\\b)",
+   "niet": "z\\.? ?e\\b|33 ?kwh",
+   "g": {
+    "hoogte": {
+     "v": 121,
+     "b": "pk_kangoo3"
+    },
+    "lengte": {
+     "v": [
+      223,
+      223
+     ],
+     "b": "pk_kangoo3",
+     "t": "tot het tussenschot"
+    },
+    "breedte": {
+     "v": 125,
+     "b": "pk_kangoo3",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1802",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "kangoo3",
+   "naam": "Renault Kangoo E-Tech",
+   "van": 2022,
+   "tot": 2035,
+   "rx": "kangoo",
+   "niet": "z\\.? ?e\\b|33 ?kwh",
+   "g": {
+    "hoogte": {
+     "v": 121,
+     "b": "pk_kangoo3"
+    },
+    "lengte": {
+     "v": [
+      181,
+      181
+     ],
+     "b": "pk_kangoo3",
+     "t": "tot het tussenschot"
+    },
+    "breedte": {
+     "v": 125,
+     "b": "pk_kangoo3",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ombouw",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt. Bestelversie: het tussenschot achter de stoelen moet eruit, anders is de laadruimte korter dan 185 cm."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1802",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "kangoo2",
+   "naam": "Renault Kangoo Z.E.",
+   "van": 2011,
+   "tot": 2024,
+   "rx": "kangoo",
+   "g": {
+    "hoogte": {
+     "v": 113,
+     "b": "pk_kangoo"
+    },
+    "lengte": {
+     "v": [
+      148,
+      173
+     ],
+     "b": "pk_kangoo",
+     "t": "tot het tussenschot; laag bij de vloer langer"
+    },
+    "breedte": {
+     "v": 114,
+     "b": "pk_kangoo",
+     "t": "smalste opgegeven laadbreedte"
+    },
+    "slaap": {
+     "v": "ombouw",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt. Bestelversie: het tussenschot achter de stoelen moet eruit, anders is de laadruimte korter dan 185 cm."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "b9-mpv",
+   "naam": "Citroën Berlingo / Peugeot Partner Tepee Electric (personen)",
+   "van": 2013,
+   "tot": 2020,
+   "rx": "berlingo|partner",
+   "vorm": "mpv",
+   "g": {
+    "hoogte": {
+     "v": 118,
+     "t": "de bestelversie is 125 cm (Parkers); met hemelbekleding naar schatting iets lager"
+    },
+    "lengte": {
+     "v": [
+      180,
+      190
+     ],
+     "t": "achterbank weg of neergeklapt, stoelen naar voren"
+    },
+    "breedte": {
+     "v": 120,
+     "t": "bestelversie: 123 cm tussen de wielkasten (Parkers)"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1103",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "b9-l2",
+   "naam": "Citroën Berlingo / Peugeot Partner Electric bestel L2",
+   "van": 2013,
+   "tot": 2020,
+   "rx": "(berlingo|partner).*(l2\\b|l2h|lang\\b(?! ?apk)|maxi)",
+   "g": {
+    "hoogte": {
+     "v": 125,
+     "b": "pk_b9"
+    },
+    "lengte": {
+     "v": [
+      205,
+      205
+     ],
+     "b": "pk_b9",
+     "t": "tot het tussenschot"
+    },
+    "breedte": {
+     "v": 123,
+     "b": "pk_b9",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "b9-l1",
+   "naam": "Citroën Berlingo / Peugeot Partner Electric bestel L1",
+   "van": 2013,
+   "tot": 2020,
+   "rx": "berlingo|partner",
+   "g": {
+    "hoogte": {
+     "v": 125,
+     "b": "pk_b9"
+    },
+    "lengte": {
+     "v": [
+      180,
+      180
+     ],
+     "b": "pk_b9",
+     "t": "tot het tussenschot"
+    },
+    "breedte": {
+     "v": 123,
+     "b": "pk_b9",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ombouw",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt. Bestelversie: het tussenschot achter de stoelen moet eruit, anders is de laadruimte korter dan 185 cm."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "k9-mpv",
+   "naam": "ë-Berlingo / e-Rifter / Combo-e Life / E-Doblò (personen)",
+   "van": 2021,
+   "tot": 2035,
+   "rx": "berlingo|partner|combo|dobl|rifter|proace ?city",
+   "vorm": "mpv",
+   "g": {
+    "hoogte": {
+     "v": 118,
+     "t": "de bestelversie is 124 cm (Parkers); met hemelbekleding naar schatting iets lager"
+    },
+    "lengte": {
+     "v": [
+      180,
+      190
+     ],
+     "t": "achterbank neergeklapt, stoelen naar voren"
+    },
+    "breedte": {
+     "v": 120,
+     "t": "bestelversie: 123 cm tussen de wielkasten (Parkers)"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1544",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "k9-l2",
+   "naam": "ë-Berlingo / e-Partner / Combo-e / E-Doblò bestel L2 (XL)",
+   "van": 2021,
+   "tot": 2035,
+   "rx": "(berlingo|partner|combo|dobl|proace ?city).*(l2\\b|l2h|\\bxl\\b|lang\\b(?! ?apk)|maxi|lengte 2|l2xl)",
+   "g": {
+    "hoogte": {
+     "v": 124,
+     "b": "pk_k9"
+    },
+    "lengte": {
+     "v": [
+      213,
+      213
+     ],
+     "b": "pk_k9",
+     "t": "tot het tussenschot"
+    },
+    "breedte": {
+     "v": 123,
+     "b": "pk_k9",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1545",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "k9-l1",
+   "naam": "ë-Berlingo / e-Partner / Combo-e / E-Doblò bestel L1 (M)",
+   "van": 2021,
+   "tot": 2035,
+   "rx": "berlingo|partner|combo|dobl|rifter|proace ?city",
+   "g": {
+    "hoogte": {
+     "v": 124,
+     "b": "pk_k9"
+    },
+    "lengte": {
+     "v": [
+      178,
+      178
+     ],
+     "b": "pk_k9",
+     "t": "tot het tussenschot; met klep in het tussenschot tot 309 cm"
+    },
+    "breedte": {
+     "v": 123,
+     "b": "pk_k9",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ombouw",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past: voorstoelen naar voren, achterbank neergeklapt. Bestelversie: het tussenschot achter de stoelen moet eruit, anders is de laadruimte korter dan 185 cm."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1544",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "env200-mpv",
+   "naam": "Nissan e-NV200 Evalia / Combi",
+   "van": 2014,
+   "tot": 2022,
+   "rx": "nv ?-?200",
+   "vorm": "mpv",
+   "g": {
+    "hoogte": {
+     "v": 130,
+     "b": "pk_nv"
+    },
+    "lengte": {
+     "v": [
+      195,
+      204
+     ],
+     "b": "ququq",
+     "t": "lengte van het bed dat erin past"
+    },
+    "breedte": {
+     "v": 122,
+     "b": "pk_nv",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met bed van 195 x 110 cm past: 3e rij stoelen eruit en geen aparte airco achterin."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1117",
+     "t": "Geen 230 V-uitgang (V2L). Wel stroom terugleveren via CHAdeMO, maar daar is een dure losse omvormer voor nodig."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "env200",
+   "naam": "Nissan e-NV200 bestel",
+   "van": 2014,
+   "tot": 2022,
+   "rx": "nv ?-?200",
+   "g": {
+    "hoogte": {
+     "v": 136,
+     "b": "pk_nv"
+    },
+    "lengte": {
+     "v": [
+      204,
+      204
+     ],
+     "b": "pk_nv",
+     "t": "achter de stoelen"
+    },
+    "breedte": {
+     "v": 122,
+     "b": "pk_nv",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met bed van 195 x 110 cm past: 3e rij stoelen eruit en geen aparte airco achterin."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1117",
+     "t": "Geen 230 V-uitgang (V2L). Wel stroom terugleveren via CHAdeMO, maar daar is een dure losse omvormer voor nodig."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "ecaddy",
+   "naam": "Volkswagen ABT e-Caddy Maxi",
+   "van": 2019,
+   "tot": 2022,
+   "rx": "caddy",
+   "g": {
+    "hoogte": {
+     "v": 126,
+     "b": "pk_caddy"
+    },
+    "lengte": {
+     "v": [
+      225,
+      225
+     ],
+     "b": "pk_caddy",
+     "t": "Caddy Maxi bestel; personenversie iets anders"
+    },
+    "breedte": {
+     "v": 117,
+     "b": "pk_caddy",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met klapbed van 195 x 110 cm past (3e rij stoelen eruit)."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "evito",
+   "naam": "Mercedes-Benz eVito",
+   "van": 2018,
+   "tot": 2030,
+   "rx": "vito",
+   "g": {
+    "hoogte": {
+     "v": 139,
+     "b": "pk_vito"
+    },
+    "lengte": {
+     "v": [
+      229,
+      252
+     ],
+     "b": "pk_vito",
+     "t": "kortste maat, tot bovenaan het tussenschot"
+    },
+    "breedte": {
+     "v": 127,
+     "b": "pk_vito",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox voor bussen met bed van 195 x 134 cm past (stoelen achterin eruit)."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1615",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "vivaroe",
+   "naam": "Opel Vivaro-e / e-Expert / ë-Jumpy / E-Scudo",
+   "van": 2020,
+   "tot": 2035,
+   "rx": "vivaro|expert|jumpy|scudo|zafira|traveller|spacetourer|proace(?! ?city)",
+   "g": {
+    "hoogte": {
+     "v": 140,
+     "b": "pk_viv"
+    },
+    "lengte": {
+     "v": [
+      219,
+      286
+     ],
+     "b": "pk_viv",
+     "t": "kortste tot langste uitvoering"
+    },
+    "breedte": {
+     "v": 126,
+     "b": "pk_viv",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met bed van 195 x 125 cm past (stoelen achterin eruit)."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1600",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Er is een kant-en-klare kampeerbox met bed, kookplaat en water voor dit model."
+    }
+   }
+  },
+  {
+   "id": "master",
+   "naam": "Renault Master Z.E. / E-Tech",
+   "van": 2018,
+   "tot": 2024,
+   "rx": "master",
+   "g": {
+    "hoogte": {
+     "v": 189,
+     "b": "pk_master",
+     "t": "hoogte H2; H1 is 170 cm"
+    },
+    "lengte": {
+     "v": [
+      258,
+      373
+     ],
+     "b": "pk_master",
+     "t": "L1 tot L3"
+    },
+    "breedte": {
+     "v": 138,
+     "b": "pk_master",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Kampeerbox met bed van 195 x 134 cm past; groot genoeg voor een vast bed."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "Grote bestelbus; QUQUQ noemt de Master en hij wordt veel als basis voor buscampers gebruikt (dat laatste is modelkennis)."
+    }
+   }
+  },
+  {
+   "id": "educato",
+   "naam": "Fiat E-Ducato",
+   "van": 2019,
+   "tot": 2035,
+   "rx": "ducato",
+   "g": {
+    "hoogte": {
+     "v": 193,
+     "b": "pk_duc",
+     "t": "hoogte H2; H1 is 166 en H3 217 cm"
+    },
+    "lengte": {
+     "v": [
+      312,
+      407
+     ],
+     "b": "pk_duc",
+     "t": "M tot XL"
+    },
+    "breedte": {
+     "v": 142,
+     "b": "pk_duc",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "pk_duc",
+     "t": "Volgt direct uit de maten van de laadruimte."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "QUQUQ noemt de Ducato; het is ook een bekende basis voor fabriekscampers (dat laatste is modelkennis)."
+    }
+   }
+  },
+  {
+   "id": "etge",
+   "naam": "MAN eTGE / VW e-Crafter",
+   "van": 2018,
+   "tot": 2024,
+   "rx": "e?tge\\b|crafter",
+   "g": {
+    "hoogte": {
+     "v": 196,
+     "b": "pk_tge",
+     "t": "hoogte SH met voorwielaandrijving"
+    },
+    "lengte": {
+     "v": [
+      345,
+      345
+     ],
+     "b": "pk_tge"
+    },
+    "breedte": {
+     "v": 138,
+     "b": "pk_tge",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "pk_tge",
+     "t": "Volgt uit de maten van de dieselversie met dezelfde carrosserie."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "ja",
+     "b": "ququq",
+     "t": "QUQUQ noemt de Crafter, de tweeling van de TGE."
+    }
+   }
+  },
+  {
+   "id": "ev80",
+   "naam": "Maxus EV80",
+   "van": 2016,
+   "tot": 2022,
+   "rx": "ev ?80",
+   "g": {
+    "hoogte": {
+     "v": null,
+     "t": "Niet gevonden."
+    },
+    "lengte": {
+     "v": [
+      null,
+      null
+     ],
+     "t": "Niet gevonden."
+    },
+    "breedte": {
+     "v": null,
+     "t": "Niet gevonden."
+    },
+    "slaap": {
+     "v": null,
+     "t": "Maten van de laadruimte niet gevonden."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": null,
+     "t": "Niet gevonden in de catalogus van ClimAir; een ander merk kan ze wel hebben."
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": null,
+     "t": "Niet uitgezocht."
+    }
+   }
+  },
+  {
+   "id": "edeliver3",
+   "naam": "Maxus e Deliver 3",
+   "van": 2020,
+   "tot": 2030,
+   "rx": "deliver ?3",
+   "g": {
+    "hoogte": {
+     "v": 133,
+     "b": "pk_ed3"
+    },
+    "lengte": {
+     "v": [
+      218,
+      218
+     ],
+     "b": "pk_ed3",
+     "t": "korte versie; de lange is langer"
+    },
+    "breedte": {
+     "v": 122,
+     "b": "pk_ed3",
+     "t": "tussen de wielkasten"
+    },
+    "slaap": {
+     "v": "ja",
+     "b": "pk_ed3",
+     "t": "Volgt direct uit de maten van de laadruimte."
+    },
+    "rek": {
+     "v": "ja",
+     "t": "Hoge, rechte zijwanden: een spanstang of rail van wand tot wand kan, net als in een Kangoo."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "ja",
+     "t": "Een bedplank of klapbed met opvouwmatras kan overdag tegen de wand, tegen het dak of als stapel achterin."
+    },
+    "keuken": {
+     "v": "ja",
+     "t": "Er is plek voor een keukenbox en een kleine wc; met het bed uitgeklapt zit het eronder."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": null,
+     "t": "Niet uitgezocht."
+    }
+   }
+  },
+  {
+   "id": "zoe",
+   "naam": "Renault ZOE",
+   "van": 2012,
+   "tot": 2024,
+   "rx": "\\bzo[eë]\\b",
+   "g": {
+    "hoogte": {
+     "v": 78,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      165,
+      165
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1164",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "leaf1",
+   "naam": "Nissan Leaf (eerste model)",
+   "van": 2010,
+   "tot": 2017,
+   "rx": "leaf",
+   "g": {
+    "hoogte": {
+     "v": 80,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      165,
+      165
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1019",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "leaf2",
+   "naam": "Nissan Leaf (tweede model)",
+   "van": 2018,
+   "tot": 2025,
+   "rx": "leaf",
+   "g": {
+    "hoogte": {
+     "v": 80,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      170,
+      170
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1106",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "spring",
+   "naam": "Dacia Spring",
+   "van": 2020,
+   "tot": 2030,
+   "rx": "spring",
+   "g": {
+    "hoogte": {
+     "v": 80,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      150,
+      150
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 95,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1319",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "egolf",
+   "naam": "Volkswagen e-Golf",
+   "van": 2014,
+   "tot": 2021,
+   "rx": "golf",
+   "g": {
+    "hoogte": {
+     "v": 76,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      178,
+      178
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1087",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "twingo",
+   "naam": "Renault Twingo Electric",
+   "van": 2020,
+   "tot": 2025,
+   "rx": "twingo",
+   "g": {
+    "hoogte": {
+     "v": 80,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      145,
+      145
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 95,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1270",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "eup",
+   "naam": "VW e-up! / Seat Mii / Skoda Citigo",
+   "van": 2013,
+   "tot": 2024,
+   "rx": "\\be?-?up\\b|\\bmii\\b|citigo",
+   "g": {
+    "hoogte": {
+     "v": 78,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      145,
+      145
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 95,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1189",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "f500oud",
+   "naam": "Fiat 500e (oud model, import)",
+   "van": 2012,
+   "tot": 2019,
+   "rx": "\\b500",
+   "g": {
+    "hoogte": {
+     "v": 72,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      125,
+      125
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 95,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "f500",
+   "naam": "Fiat 500e",
+   "van": 2020,
+   "tot": 2035,
+   "rx": "\\b500",
+   "g": {
+    "hoogte": {
+     "v": 75,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      130,
+      130
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 95,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1285",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "mx30",
+   "naam": "Mazda MX-30",
+   "van": 2020,
+   "tot": 2030,
+   "rx": "mx ?-?30",
+   "g": {
+    "hoogte": {
+     "v": 74,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      165,
+      165
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1241",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "mgzs",
+   "naam": "MG ZS EV",
+   "van": 2019,
+   "tot": 2024,
+   "rx": "\\bzs\\b",
+   "g": {
+    "hoogte": {
+     "v": 78,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      168,
+      168
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1201",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "corsae",
+   "naam": "Opel Corsa-e",
+   "van": 2019,
+   "tot": 2030,
+   "rx": "corsa",
+   "g": {
+    "hoogte": {
+     "v": 75,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      160,
+      160
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 98,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1192",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "e208",
+   "naam": "Peugeot e-208",
+   "van": 2019,
+   "tot": 2030,
+   "rx": "\\be?-? ?208\\b",
+   "g": {
+    "hoogte": {
+     "v": 74,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      160,
+      160
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 98,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1168",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "fortwo",
+   "naam": "smart fortwo",
+   "van": 2012,
+   "tot": 2024,
+   "rx": "for ?two",
+   "g": {
+    "hoogte": {
+     "v": 75,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      90,
+      90
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "nee",
+     "t": "Geen ruimte om kleding te hangen."
+    },
+    "wind": {
+     "v": null,
+     "t": "Niet gevonden in de catalogus van ClimAir; een ander merk kan ze wel hebben."
+    },
+    "bed": {
+     "v": "nee",
+     "t": "Geen ruimte voor een bed."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1132",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "forfour",
+   "naam": "smart forfour",
+   "van": 2016,
+   "tot": 2022,
+   "rx": "for ?four",
+   "g": {
+    "hoogte": {
+     "v": 78,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      140,
+      140
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 95,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1134",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "ioniq",
+   "naam": "Hyundai IONIQ Electric",
+   "van": 2016,
+   "tot": 2022,
+   "rx": "ioniq(?! ?[56])",
+   "g": {
+    "hoogte": {
+     "v": 72,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      180,
+      180
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1057",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "i3",
+   "naam": "BMW i3",
+   "van": 2013,
+   "tot": 2022,
+   "rx": "\\bi3\\b",
+   "g": {
+    "hoogte": {
+     "v": 80,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      155,
+      155
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 95,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": null,
+     "t": "Niet gevonden in de catalogus van ClimAir; een ander merk kan ze wel hebben."
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1068",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "soul",
+   "naam": "Kia Soul EV",
+   "van": 2014,
+   "tot": 2019,
+   "rx": "soul",
+   "g": {
+    "hoogte": {
+     "v": 85,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      160,
+      160
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1012",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "models",
+   "naam": "Tesla Model S",
+   "van": 2013,
+   "tot": 2020,
+   "rx": "model ?s\\b",
+   "g": {
+    "hoogte": {
+     "v": 70,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      200,
+      200
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 98,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": null,
+     "t": "Niet gevonden in de catalogus van ClimAir; een ander merk kan ze wel hebben."
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1031",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": "ja",
+     "t": "Tesla heeft een kampeerstand (Camp Mode) die de klimaatregeling 's nachts aan houdt. Kijk na of die op deze auto zit."
+    },
+    "ombouw": {
+     "v": "beperkt",
+     "t": "Er zijn matrassen en kampeersets voor te koop; geen echte camperombouw."
+    }
+   }
+  },
+  {
+   "id": "model3",
+   "naam": "Tesla Model 3",
+   "van": 2019,
+   "tot": 2030,
+   "rx": "model ?3\\b",
+   "g": {
+    "hoogte": {
+     "v": 63,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      195,
+      195
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 96,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": null,
+     "t": "Niet gevonden in de catalogus van ClimAir; een ander merk kan ze wel hebben."
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1177",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": "ja",
+     "t": "Tesla heeft een kampeerstand (Camp Mode) die de klimaatregeling 's nachts aan houdt. Kijk na of die op deze auto zit."
+    },
+    "ombouw": {
+     "v": "beperkt",
+     "t": "Er zijn matrassen en kampeersets voor te koop; geen echte camperombouw."
+    }
+   }
+  },
+  {
+   "id": "ion",
+   "naam": "Peugeot iOn / Citroën C-Zero / Mitsubishi i-MiEV",
+   "van": 2010,
+   "tot": 2021,
+   "rx": "\\bion\\b|c-? ?zero|mi-?ev",
+   "g": {
+    "hoogte": {
+     "v": 85,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      130,
+      130
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 95,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": null,
+     "t": "Niet gevonden in de catalogus van ClimAir; een ander merk kan ze wel hebben."
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1028",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "bklasse",
+   "naam": "Mercedes-Benz B-klasse Electric Drive",
+   "van": 2014,
+   "tot": 2018,
+   "rx": "\\bb[ -]?(klasse|250|electric)",
+   "g": {
+    "hoogte": {
+     "v": 82,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      172,
+      172
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "t": "Geen 230 V-uitgang bekend."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "amperae",
+   "naam": "Opel Ampera-e",
+   "van": 2017,
+   "tot": 2021,
+   "rx": "ampera",
+   "g": {
+    "hoogte": {
+     "v": 80,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      165,
+      165
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 98,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": null,
+     "t": "Niet gevonden in de catalogus van ClimAir; een ander merk kan ze wel hebben."
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1051",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "id3",
+   "naam": "Volkswagen ID.3",
+   "van": 2020,
+   "tot": 2030,
+   "rx": "\\bid\\.? ?3",
+   "g": {
+    "hoogte": {
+     "v": 78,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      172,
+      172
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair"
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1202",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  },
+  {
+   "id": "ec4",
+   "naam": "Citroën ë-C4",
+   "van": 2020,
+   "tot": 2030,
+   "rx": "\\b[eë]?-?c4\\b",
+   "g": {
+    "hoogte": {
+     "v": 74,
+     "t": "vloer tot hemel achterin"
+    },
+    "lengte": {
+     "v": [
+      172,
+      172
+     ],
+     "t": "met neergeklapte achterbank en voorstoelen helemaal naar voren"
+    },
+    "breedte": {
+     "v": 100,
+     "t": "op het smalste punt"
+    },
+    "rek": {
+     "v": "beperkt",
+     "t": "Lage, schuine achterkant: hooguit een korte stang achterin, kleding hangt niet vrij."
+    },
+    "wind": {
+     "v": "ja",
+     "b": "climair",
+     "t": "Alleen voor de achterramen gevonden."
+    },
+    "bed": {
+     "v": "beperkt",
+     "t": "Alleen een matras in delen, die je overdag op de achterbank of in de kofferbak legt."
+    },
+    "keuken": {
+     "v": "nee",
+     "t": "Geen plek voor een vaste keukenbox en een wc naast een slaapplek."
+    },
+    "stroom": {
+     "v": "nee",
+     "b": "evdb1286",
+     "t": "Geen 230 V-uitgang (V2L) uit de rijaccu."
+    },
+    "nacht": {
+     "v": null,
+     "t": "Geen nacht- of kampeerstand bekend. Probeer bij een proefrit of de klimaatregeling aan blijft als je stilstaat."
+    },
+    "ombouw": {
+     "v": "nee",
+     "t": "Geen serieuze camperombouw bekend."
+    }
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@ on:
     - cron: "17 * * * *"
   workflow_dispatch:
   push:
-    paths: ["zoek.py", "config.json", "docs/index.html"]
+    paths: ["zoek.py", "config.json", "geschiktheid.py", "geschiktheid.json", "docs/index.html"]
 permissions:
   contents: write
 concurrency: zoek
