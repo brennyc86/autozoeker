@@ -93,6 +93,9 @@
     "max_prijs": 15000,
     "max_per_bron": 700,
     "nieuwe_details_per_run": 300,
-    "bewaar_dagen_offline": 7
+    "bewaar_dagen_offline": 7,
+    "goedkoop_onder": 3500,
+    "goedkoop_deel_van_mediaan": 0.7,
+    "accu_teksten_per_run": 250
   }
 }

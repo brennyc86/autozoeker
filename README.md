@@ -24,3 +24,10 @@ Alleen de afgeleide gegevens opnieuw uitrekenen, zonder iets op te halen: `pytho
   **Open EV Data** (https://github.com/KilowattApp/open-ev-data, MIT-licentie met naamsvermelding,
   © Tijs Teulings / Kilowatt), opgeschoond en met een paar handmatige correcties en aanvullingen.
   Het bronproject is in 2025 gearchiveerd; de tabel staat lokaal in de repo en wordt niet elke run opgehaald.
+
+## Accuwaarschuwing
+
+`accu_oordeel()` in `zoek.py` markeert elektrische auto's die opvallend goedkoop zijn: onder `goedkoop_onder` euro, of onder
+`goedkoop_deel_van_mediaan` × de mediaan van hetzelfde model met dezelfde accu. De volledige advertentietekst wordt doorzocht
+op huur-/koopaccu, SOH en gemelde problemen (`accu_uit_tekst()`); per run worden `accu_teksten_per_run` oudere advertenties
+alsnog gelezen. Het blijft tekstherkenning: de advertentie zelf is leidend.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zoekt hoge personen-MPV's (Berlingo, Partner, Kangoo ...) op Marktplaats en AutoScout24,
 haalt per kenteken de RDW-gegevens op en schrijft docs/data.json. Alleen standaardbibliotheek."""
-import json, math, re, time, urllib.request, urllib.error, urllib.parse, datetime, pathlib, sys, unicodedata
+import html, json, math, re, time, urllib.request, urllib.error, urllib.parse, datetime, pathlib, sys, unicodedata
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "nl-NL,nl;q=0.9"}
@@ -257,7 +257,9 @@ def mp_detail(a, oud):
         a["versnelling"] = o["versnelling"]
     if o.get("bakken"):
         a["bakken"] = o["bakken"]
-    if a.get("kenteken") and a.get("geplaatst_op") and "btw" in a and o.get("vs_gezocht") and a["prijstype"] != "bieden" and not o.get("biedingen_actief"):
+    if "accu_tekst" in o:
+        a["accu_tekst"] = o["accu_tekst"]
+    if a["id"] not in ACCU_BIJ and a.get("kenteken") and a.get("geplaatst_op") and "btw" in a and o.get("vs_gezocht") and a["prijstype"] != "bieden" and not o.get("biedingen_actief"):
         return
     time.sleep(0.6)
     h = haal(a["url"], tries=3)
@@ -268,6 +270,9 @@ def mp_detail(a, oud):
         if o.get("prijstype") == "hoogste bod" and a["prijs"] < 100:
             a["prijs"], a["prijstype"], a["prijs_twijfel"] = o["prijs"], "hoogste bod", False
         return
+    mo = re.search(r'data-collapsable="description">(.*?)</div>', h, re.S)
+    if mo and elektrisch(a.get("brandstof")):
+        a["accu_tekst"] = accu_uit_tekst(a["titel"] + " | " + html.unescape(mo.group(1)))
     mt = re.search(r'"key":"transmission","label":"[^"]*","value":"([^"]+)"', h) or re.search(r'"vehicleTransmission":"([^"]+)"', h) \
         or re.search(r"Transmissie: <strong>([^<]+)</strong>", h)
     ts = mt.group(1) if mt else ""
@@ -368,8 +373,8 @@ def as_item(l, modelnaam):
 def as_detail(a, oud):
     """Detailpagina: omschrijving, carrosserietype, kenteken (verzekeringsoptie) en trekhaak."""
     o = oud.get(a["id"])
-    if o and o.get("verrijkt") and "kenteken" in o and o.get("geplaatst_op") and "btw" in o and o.get("vs_gezocht"):
-        for k in ("versnelling", "bakken", "vs_gezocht", "btw", "apk", "apk_bron", "tekst", "grijs", "marge", "export", "carrosserie", "kenteken", "trekhaak", "geplaatst_op"):
+    if o and a["id"] not in ACCU_BIJ and o.get("verrijkt") and "kenteken" in o and o.get("geplaatst_op") and "btw" in o and o.get("vs_gezocht"):
+        for k in ("versnelling", "bakken", "vs_gezocht", "btw", "apk", "apk_bron", "tekst", "grijs", "marge", "export", "carrosserie", "kenteken", "trekhaak", "geplaatst_op", "accu_tekst"):
             if k in o:
                 a[k] = o[k]
         a["verrijkt"] = True
@@ -385,6 +390,8 @@ def as_detail(a, oud):
     s = json.dumps(det, ensure_ascii=False)
     desc = re.sub(r"<br\s*/?>", " ", det.get("description") or "")
     veh = det.get("vehicle", {})
+    if elektrisch(a.get("brandstof")):
+        a["accu_tekst"] = accu_uit_tekst(a["titel"] + " | " + html.unescape(desc))
     bt = (veh.get("bodyType") or {}).get("formatted", "") if isinstance(veh.get("bodyType"), dict) else ""
     if not bt:
         mm = re.search(r'"bodyType": ?\{"formatted": ?"([^"]+)"', s)
@@ -421,7 +428,7 @@ EV_PER_BRON = EV.get("max_per_bron", 700)
 EV_ROMMEL = re.compile(r"lease ?-?(?:ter )?overname|leaseovername|overname lease|private ?lease|financial ?lease|gevraagd|gezocht|"
                        r"inkoop|e-?step|scooter|golfkar|golf ?car|heftruck|spykstaal|goupil|stint|\bkart\b|\bquad\b|brommobiel|"
                        r"onderdelen|demontage|\bverhuur\b|abonnement|scootmobiel|\b45 ?km|\bami\b|twizy|bir[oò]\b|carver|econelo|"
-                       r"aixam|ligier|microcar|estrima|caravan|wohnm|\bregis\b|^overig|tuk-?tuk|per maand|\bp/m\b|\bp\.m\.|"
+                       r"aixam|ligier|microcar|estrima|caravan|wohnm|\bregis\b|^overig|tuk-?tuk|per maa(?:nd?)?\b|\bp/m\b|\bp\.m\.|"
                        r"\brocks\b|silence s0|topolino|microlino|jinpeng|linktour|gappy|triple dutch|bontu|mobilize duo|\bpacta\b|\bflinc\b", re.I)
 MERK_NAAM = {"mercedes-benz": "Mercedes-Benz", "bmw": "BMW", "mg": "MG", "byd": "BYD", "ds": "DS", "vw": "Volkswagen",
              "citroen": "Citroën", "kia": "Kia", "mini": "MINI", "smart": "smart", "cupra": "Cupra", "jac": "JAC",
@@ -759,6 +766,75 @@ def ev_info(a):
     return ev or None
 
 
+# ---------------------------------------------------------------- wat zegt de advertentie over de accu?
+ACCU_BIJ = set()                # advertenties waarvan we deze run alsnog de volledige tekst lezen
+ACCU_PER_RUN = EV.get("accu_teksten_per_run", 250)
+GOEDKOOP_VAST = EV.get("goedkoop_onder", 3500)          # hieronder is een elektrische auto altijd opvallend goedkoop
+GOEDKOOP_DEEL = EV.get("goedkoop_deel_van_mediaan", 0.7)
+_AC = r"(?:accu(?:pakket)?|batterij(?:pakket)?|battery)"
+ACCU_GEEN_HUUR = re.compile(rf"geen (?:[a-z]+ ){{0,2}}(?:{_AC}[- ]?huur|huur[- ]?{_AC}|huur)|niet (?:in )?huur|geen {_AC} ?huur", re.I)
+ACCU_HUUR = re.compile(rf"huur[- ]?{_AC}|{_AC}[- ]?huur|{_AC} (?:is |wordt |in |op )*(?:de )?(?:ge)?huur|{_AC} (?:te )?huren|huur (?:van )?(?:de )?{_AC}|"
+                       rf"\b(?:ex|excl|exclusief|zonder)\.? ?(?:de )?{_AC}|battery (?:lease|rental)", re.I)
+ACCU_KOOP = re.compile(rf"koop[- ]?{_AC}|eigen {_AC}|{_AC} (?:is )?(?:in )?(?:eigendom|gekocht|afgekocht|van (?:mij|ons|de auto))|\b(?:incl|inclusief|met)\.? ?(?:de )?{_AC}(?!\w)|"
+                       rf"gekochte {_AC}|{_AC}[- ]?koop", re.I)
+_PCT = r"(\d{2,3}(?:[.,]\d+)?)(?![\d.,]*\d|\s*km)"
+ACCU_SOH = re.compile(rf"(?:\bsoh\b|state of health|{_AC}[- ]?(?:conditie|gezondheid|capaciteit|status))[^0-9%]{{0,25}}{_PCT}\s*%?|"
+                      rf"(\d{{2,3}}(?:[.,]\d+)?)\s*%\s*(?:\bsoh\b|state of health|{_AC}[- ]?(?:conditie|gezondheid|capaciteit))", re.I)
+ACCU_DEFECT = re.compile(rf"{_AC}[^.!|]{{0,25}}(?:defect|kapot|versleten|niet goed|storing|is slecht|moet vervangen)|(?:defecte|kapotte|slechte|versleten) {_AC}|"
+                         r"elektrische storing aan|laadt niet|actie ?radius (?:is )?(?:zeer |erg )?beperkt|opladen\s*=?\s*(?:is )?niet goed|laadprobleem", re.I)
+ACCU_GOED = re.compile(rf"{_AC}[- ]?(?:test|check|rapport|garantie|certificaat)|garantie op (?:de )?{_AC}|{_AC}[^.!|]{{0,25}}(?:goede staat|prima|top ?conditie|vervangen|nieuw)|"
+                       rf"nieuwe? {_AC}|aviloo|bars? (?:over|vol)|\d+ (?:van de )?\d* ?(?:accu)?(?:blokjes|streepjes|bars)", re.I)
+HUUR_MOGELIJK = re.compile(r"\bzoe\b|zoë|kangoo|fluence|twingo|\bsmart\b.*\b(?:ed|electric drive)\b", re.I)
+
+
+def accu_uit_tekst(t):
+    """Zoekt in (volledige) advertentietekst wat er over de accu staat. Leeg = niets gevonden."""
+    t = re.sub(r"<[^>]+>|\s+", " ", t or "")
+    uit, plek = {}, None
+    for naam, rx in (("defect", ACCU_DEFECT), ("goed", ACCU_GOED)):
+        m = rx.search(t)
+        if m:
+            uit[naam], plek = True, plek or m
+    g, h, k = ACCU_GEEN_HUUR.search(t), ACCU_HUUR.search(ACCU_GEEN_HUUR.sub(" ", t)), ACCU_KOOP.search(t)
+    if h and not g:
+        uit["bezit"], plek = "beide" if k else "huur", plek or h
+    elif g or k:
+        uit["bezit"], plek = "koop", plek or g or k
+    for m in ACCU_SOH.finditer(t):
+        v = float((m.group(1) or m.group(2)).replace(",", "."))
+        if 30 <= v <= 100:
+            uit["soh"], plek = round(v), plek or m
+            break
+    if plek:
+        uit["zin"] = t[max(0, plek.start() - 40):plek.end() + 60].strip()[:170]
+    return uit
+
+
+def accu_oordeel(lijst):
+    """Waarschuwingen over de accu. Opvallend goedkoop = onder een vast bedrag of ver onder de mediaan van hetzelfde model."""
+    groep = {}
+    ev = [a for a in lijst if a.get("ev")]
+    sl = lambda a: (a["model"].lower(), round((a["ev"].get("accu") or [0])[0] / 8))
+    for a in ev:
+        if a["prijs"] >= EV_MIN and a.get("online", True):
+            groep.setdefault(sl(a), []).append(a["prijs"])
+    for a in ev:
+        info = dict(a.get("accu_tekst") or {})
+        for k, v in accu_uit_tekst(a["titel"] + " | " + a.get("tekst", "")).items():
+            info.setdefault(k, v)
+        ps = sorted(groep.get(sl(a), []))
+        med = ps[len(ps) // 2] if len(ps) >= 5 else None
+        w = {k: info[k] for k in ("bezit", "soh", "defect", "goed", "zin") if k in info}
+        if 100 <= a["prijs"] < GOEDKOOP_VAST or med and 100 <= a["prijs"] < GOEDKOOP_DEEL * med:
+            w["goedkoop"] = True
+            if med and a["prijs"] < med:
+                w["mediaan"] = med
+        if "bezit" not in info and HUUR_MOGELIJK.search(a["model"] + " " + a["titel"]) and (a.get("jaar") or 0) <= 2020:
+            w["huur_mogelijk"] = True
+        w["volledig"] = "accu_tekst" in a                # False: alleen titel en begin van de tekst gelezen
+        a["accu_info"] = w
+
+
 # ---------------------------------------------------------------- RDW
 def rdw_json(dataset, where, select=""):
     q = {"$where": where, "$limit": 5000}
@@ -955,15 +1031,20 @@ def main():
                 alle[a["id"]]["merk"] = a["merk"]
             else:
                 alle[a["id"]] = a
+    for i in [i for i, a in alle.items() if re.search(r"te koop gevraagd|alles aanbieden", a["titel"], re.I)]:
+        del alle[i]                     # opkopers, geen auto's
     lijst = list(alle.values())
     overgeslagen, nieuw_detail = set(), 0
+    # bekende elektrische auto's waarvan we de volledige tekst nog niet op accu-informatie lazen: goedkoopste eerst
+    ACCU_BIJ.update(a["id"] for a in sorted((a for a in lijst if a["id"] in oud and "accu_tekst" not in oud[a["id"]] and elektrisch(a.get("brandstof"))),
+                                           key=lambda a: a["prijs"])[:ACCU_PER_RUN])
     for a in lijst:                     # serieel en rustig: Marktplaats blokkeert snelle verzoeken
         o = oud.get(a["id"]) or {}
         if a["id"] not in oud or not (o.get("vs_gezocht") and "btw" in o):
             nieuw_detail += 1
             if nieuw_detail > DETAIL_NIEUW_MAX:     # te veel nieuwe advertenties tegelijk: rest volgt in een volgende run
                 overgeslagen.add(a["url"])
-                for k in ("kenteken", "geplaatst_op", "btw", "versnelling", "bakken", "carrosserie", "trekhaak"):
+                for k in ("kenteken", "geplaatst_op", "btw", "versnelling", "bakken", "carrosserie", "trekhaak", "accu_tekst"):
                     if o.get(k):
                         a[k] = o[k]
                 continue
@@ -1066,6 +1147,7 @@ def main():
             if ouder > (EV.get("bewaar_dagen_offline", 7) if o.get("ronde") == "ev" else BEWAAR_DAGEN):
                 continue
         uniek[("oud", oid)] = o
+    accu_oordeel(list(uniek.values()))
     uit = {"bijgewerkt": nu, "max_prijs": MAX, "ruim_max": RUIM, "ruim_max_elektrisch": RUIM_EL,
            "camper_modellen": [m["naam"] for m in CFG["modellen"]],
            **kop(), "ev_alle": {"aan": EV.get("aan", True), "min": EV_MIN, "max": EV_MAX, "per_bron": EV_PER_BRON, "opslag": VERBRUIK_OPSLAG, "minuten": LAAD_MIN, "pauze_km": PAUZE_KM}, "thuis": CFG.get("thuis", {}).get("naam", ""), "bronnen": bronstatus, "rdw_gevonden": len(rdw), "kentekens": len(kentekens),
@@ -1080,6 +1162,7 @@ def herbereken():
     d = json.load(open(pad, encoding="utf-8"))
     for a in d["auto"]:
         verrijk(a)
+    accu_oordeel(d["auto"])
     d.update(kop())
     pad.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(len(d["auto"]), "auto's herberekend")

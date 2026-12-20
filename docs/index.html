@@ -273,7 +273,7 @@ function detail(a){
   }
   const btwTxt={marge:"Marge-auto: de BTW is niet aftrekbaar; de prijs is wat je betaalt.",excl:"Prijs is exclusief BTW: als particulier komt er 21% bij.",aftrekbaar:"BTW-auto: BTW is aftrekbaar voor ondernemers; als particulier betaal je de BTW gewoon mee.",incl:"Prijs is inclusief BTW."}[a.btw]||"Niet vermeld in de advertentie. Vraag het de verkoper (marge of BTW-auto).";
   const btwdet=`<div><h4>BTW / marge</h4><table>${tr("Status",btwTxt)}${a._p0!==undefined&&a.btw==="excl"?tr("Vraagprijs excl. BTW",euro(a._p0))+tr("Incl. 21% BTW",euro(Math.round(a._p0*1.21))):""}</table></div>`;
-  return `<div class="det">${evDetail(a)}${historie(a)}${btwdet}<div><h4>RDW-gegevens</h4>${rd}</div>${tech}${bod}</div>`;
+  return `<div class="det">${accuDetail(a)}${evDetail(a)}${historie(a)}${btwdet}<div><h4>RDW-gegevens</h4>${rd}</div>${tech}${bod}</div>`;
 }
 let tab="lijst";
 const plaatsTs=a=>new Date(a.geplaatst_op||a.eerst_gezien||0).getTime();
@@ -307,6 +307,23 @@ function evRegel(a){const e=a.ev;if(!e)return "";const d=[];
   if(!d.length)return "";
   if(e.spec&&!e.zeker)d.push('<span class="meta">uitvoering onzeker</span>');
   return `<div class="evr">${d.map(x=>`<span>${x}</span>`).join("")} <button class="info" type="button" data-uitleg="1" title="Hoe berekend?">ⓘ</button></div>`}
+function accuBadges(a){const i=a.accu_info;if(!i||!a.ev)return [];const b=[],bewijs=i.soh||i.goed;
+  if(i.defect)b.push('<span class="b slecht">⚠ advertentie meldt een accu- of laadprobleem</span>');
+  if(i.goedkoop)b.push(`<span class="b slecht">⚠ opvallend goedkoop${i.defect?"":bewijs?": laat de accu controleren":": niets over de accustaat gevonden, laat de accu onafhankelijk controleren"}</span>`);
+  if(i.bezit==="huur")b.push('<span class="b slecht" title="De accu hoort niet bij de prijs: je betaalt huur per maand of koopt hem apart over">huuraccu: accu niet bij de prijs</span>');
+  else if(i.bezit==="beide")b.push('<span class="b let">koop- of huuraccu onduidelijk</span>');
+  else if(i.huur_mogelijk)b.push('<span class="b let" title="Dit model is ook met huuraccu verkocht en de advertentie zegt er niets over">huuraccu? vraag het na</span>');
+  if(i.soh)b.push(`<span class="b ${i.soh>=80?"goed":i.soh>=70?"let":"slecht"}" title="State of Health volgens de advertentie: wat er nog over is van de accu toen hij nieuw was">accu nog ${i.soh}%</span>`);
+  return b}
+function accuDetail(a){const i=a.accu_info;if(!i||!a.ev)return "";
+  const waar=i.volledig?"":" (alleen de titel en het begin van de tekst zijn gelezen; de rest volgt bij een volgende ronde)";
+  const tips=[];
+  if(i.goedkoop)tips.push(`Deze auto is opvallend goedkoop${i.mediaan?`: de helft van dezelfde auto's kost meer dan ${euro(i.mediaan)}`:""}. Bij een oude elektrische auto is een versleten accu dan een logische verklaring, maar dat weten we niet.`);
+  if(i.goedkoop||i.defect||(i.soh&&i.soh<75))tips.push("Laat de accu vóór de koop onafhankelijk controleren, liefst op meer dan één plek. Vraag om een uitgelezen accurapport (SOH) en niet alleen om de kilometers op het dashboard.");
+  if(i.bezit==="huur"||i.huur_mogelijk)tips.push("Vraag of de accu gekocht of gehuurd is, wat de huur per maand is, wat overnemen kost en of dat op papier staat.");
+  return `<div><h4>🔋 Accu volgens de advertentie</h4><table>${tr("Staat (SOH)",i.soh?i.soh+"% (zegt de verkoper)":"niet gevonden"+waar)}
+  ${tr("Koop of huur",{huur:"huuraccu of exclusief accu",koop:"accu hoort bij de auto (zegt de verkoper)",beide:"onduidelijk: beide woorden komen voor"}[i.bezit]||(i.huur_mogelijk?"niet gevonden; dit model is ook met huuraccu verkocht":"niet genoemd"))}
+  ${tr("Gemeld probleem",i.defect?"ja, lees de advertentie goed":"")}${tr("Uit de tekst",i.zin?"“…"+i.zin+"…”":"")}</table>${tips.map(t=>`<p class="meta">${t}</p>`).join("")}</div>`}
 function evDetail(a){const e=a.ev;if(!e)return "";
   return `<div><h4>🔌 Elektrisch</h4><table>${tr("Accu (bruikbaar)",e.accu?rng(e.accu," kWh",1)+(e.accu_bron?" (volgens "+e.accu_bron+")":""):"onbekend")}
   ${tr("Max. DC-snelladen",e.geen_dc===true?"kan niet snelladen":e.dc?rng(e.dc," kW")+(e.poort?" — "+e.poort:""):"onbekend")}
@@ -378,6 +395,7 @@ function render(){
       if(a.rdw.tellerstand==="Onlogisch") badges.push('<span class="b slecht">km onlogisch</span>');
       if(a.rdw.gebreken&&a.rdw.gebreken.length) badges.push(`<span class="b let">${a.rdw.gebreken.length} gebreken laatste APK</span>`);
     } else badges.push('<span class="b">kenteken onbekend</span>');
+    badges.unshift(...accuBadges(a));
     if(a.grijs) badges.push(`<span class="b slecht">${a.rdw?"grijs kenteken (RDW)":"grijs kenteken?"}</span>`);
     if(a.export) badges.push('<span class="b slecht">export/buitenlands</span>');
     if(a.btw==="marge"||(a.marge&&!a.btw)) badges.push('<span class="b let" title="Marge-auto: BTW niet aftrekbaar, de prijs is wat je betaalt">marge-auto</span>');
