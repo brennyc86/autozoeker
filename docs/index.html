@@ -59,7 +59,7 @@ nav.tabs{display:flex;gap:6px;margin:10px 0}nav.tabs button{border:1px solid var
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.kpi{background:var(--kaart);border:1px solid var(--rand);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--zacht)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px;margin-bottom:12px}.box{background:var(--kaart);border:1px solid var(--rand);border-radius:10px;padding:10px 12px}.box h3{margin:0 0 8px;font-size:14px}.box table{border-collapse:collapse;width:100%;font-size:13px}.box th,.box td{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--rand)}
 @media(max-width:600px){.grid2{grid-template-columns:1fr}}
-.evr{margin:4px 0 2px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.evr b{color:#5fd0ff}.evr .meta{font-size:12px}
+.evr{margin:4px 0 2px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.evr b{color:#5fd0ff}.evr .meta{font-size:12px}.gewoon{border:1px dashed var(--let);border-radius:6px;padding:0 6px}.evr .gewoon b{color:var(--let)}
 .info{background:none;border:1px solid var(--rand);border-radius:99px;color:var(--accent);cursor:pointer;font-size:12px;padding:0 6px;line-height:18px}
 .evknop{background:var(--bg);border:1px solid #5fd0ff;color:#5fd0ff;border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--zacht)}
@@ -89,7 +89,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:v
     <label>APK minimaal nog geldig<select id="apkmin"><option value="">maakt niet uit</option><option value="0">niet verlopen</option><option value="3">≥ 3 maanden</option><option value="6">≥ 6 maanden</option><option value="9">≥ 9 maanden</option><option value="10">≥ 10 maanden</option><option value="11">≥ 11 maanden</option><option value="12">≥ 12 maanden</option></select></label>
     <label>Max. afstand vanaf <span id="thuisnaam">thuis</span> (km, hemelsbreed)<input type="number" id="maxafst" placeholder="geen limiet" step="25"></label>
     <label>Max. km<input type="number" id="maxkm" placeholder="geen limiet" step="10000"></label>
-    <label>Sorteer<select id="sort"><option value="prijs">Prijs (laag → hoog)</option><option value="km">Kilometers (laag → hoog)</option><option value="jaar">Bouwjaar (nieuw → oud)</option><option value="geplaatst">Nieuwst geplaatst (advertentiedatum)</option><option value="geplaatstoud">Langst geplaatst (oudste eerst)</option><option value="nieuw">Nieuwst gevonden door zoeker</option><option value="afstand">Afstand (dichtbij → ver)</option><option value="apk">APK (langst geldig)</option><option value="bod">Hoogste bod (hoog → laag)</option><option value="radius">🔌 Actieradius (groot → klein)</option><option value="km5">🔌 Snelladen: km per 5 min (veel → weinig)</option><option value="accu">🔌 Accu kWh (groot → klein)</option></select></label>
+    <label>Sorteer<select id="sort"><option value="prijs">Prijs (laag → hoog)</option><option value="km">Kilometers (laag → hoog)</option><option value="jaar">Bouwjaar (nieuw → oud)</option><option value="geplaatst">Nieuwst geplaatst (advertentiedatum)</option><option value="geplaatstoud">Langst geplaatst (oudste eerst)</option><option value="nieuw">Nieuwst gevonden door zoeker</option><option value="afstand">Afstand (dichtbij → ver)</option><option value="apk">APK (langst geldig)</option><option value="bod">Hoogste bod (hoog → laag)</option><option value="radius">🔌 Actieradius (groot → klein)</option><option value="km5">🔌 Laden: km per 5 min (veel → weinig)</option><option value="min120">🔌 Koffiestop: 120 km erbij (snel → langzaam)</option><option value="accu">🔌 Accu kWh (groot → klein)</option></select></label>
     <div>
       <label class="vink"><input type="checkbox" id="liked"> 👍 alleen gelikete auto's</label>
       <label class="vink"><input type="checkbox" id="disl"> 👎 toon ook gedislikete</label>
@@ -108,10 +108,13 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:v
     <p class="meta" style="margin-top:10px"><b>Optioneel:</b> automatisch synchroniseren via GitHub.</p>
     <p class="meta">Likes en dislikes staan standaard alleen in deze browser. Plak hier een GitHub-token (fine-grained, alleen deze repo, <i>Contents: read/write</i>) om ze ook in de repo op te slaan. Dan onthoudt de zoeker gelikete auto's ook als ze lang offline zijn en zie je ze op al je apparaten.</p>
     <input type="password" id="tok" placeholder="github_pat_…"> <button id="toksave">Opslaan &amp; synchroniseren</button> <span class="meta" id="syncst"></span></details>
-  <details class="sync" id="evuitleg"><summary>ⓘ Elektrische auto's: accu, actieradius en "km per 5 min snelladen" — hoe berekend?</summary>
+  <details class="sync" id="evuitleg"><summary>ⓘ Elektrische auto's: accu, actieradius en km per 5 minuten laden: hoe berekend?</summary>
     <p class="meta"><b>Accu (kWh)</b> is de bruikbare accu-inhoud en <b>max. DC-laden (kW)</b> het hoogste snellaadvermogen van dat model. Ze komen uit de vrije tabel <a href="https://github.com/KilowattApp/open-ev-data" target="_blank" rel="noopener">Open EV Data</a> (opgeschoond, met een paar handmatige correcties). De zoeker koppelt de advertentie aan het model via merk, model, bouwjaar en kWh in de titel. Is de uitvoering niet zeker, dan staat er een bereik (bijv. 24–30 kWh).</p>
     <p class="meta"><b>Actieradius</b> komt bij voorkeur van de RDW (WLTP, per kenteken). Anders van de RDW volgens de oude NEDC-norm (te rooskleurig), uit Open EV Data, uit de advertentie, of berekend als accu ÷ verbruik. De bron staat bij de details.</p>
-    <p class="meta"><b>km per 5 min snelladen</b> is een <b>schatting</b>: gemiddeld laadvermogen tussen 10 en 80% (uit de laadcurve, anders 70% van het maximum) × 5 minuten, gedeeld door het snelwegverbruik. Het snelwegverbruik is het WLTP-verbruik van de RDW (of het gemiddelde verbruik uit Open EV Data) <b>+ 25%</b> voor ± 120 km/u. Voorbeeld: 46 kW gemiddeld × 5/60 uur ≈ 3,8 kWh; bij 21 kWh/100 km is dat ± 18 km.</p>
+    <p class="meta"><b>Snelweg ± km</b> is hoe ver je komt van 100 naar 10% bij ± 120 km/u. Daarvoor tellen we <b>25% op</b> bij het fabrieksverbruik (RDW/WLTP, of anders het gemiddelde uit Open EV Data). Die 25% is een aanname.</p>
+    <p class="meta"><b>Snelladen, km per 5 min</b> gaat over het <b>snelle deel</b> van het laden: van 10 tot 50% accu. Het laadvermogen komt uit de laadcurve van het model. Heeft de bron geen curve, dan rekenen we met ± 80% van het maximum (schatting). <b>☕ 120 km erbij</b> volgt dezelfde curve: je komt aan met 10% en laadt 120 snelwegkilometers bij. Past dat niet onder de 80%, dan staat er hoeveel er wel bij past. Aansluiten en afrekenen zit er niet in.</p>
+    <p class="meta"><b>Voorbeeld Opel Corsa-e</b> (46 kWh, max. 100 kW): in het snelle deel laadt hij gemiddeld ± 87 kW. 5 minuten is dan 87 × 5/60 = 7,3 kWh, dus 16% van de accu (± 1/6). Op de snelweg verbruikt hij ± 20 kWh per 100 km, dus dat is ± 37 km. Vergelijk dat met de ± 212 km op de snelweg, niet met de 330 km van de fabriek.</p>
+    <p class="meta"><b>🐢 Gewoon laden</b> is laden aan een gewone laadpaal of thuis (AC). We gaan uit van een paal die het maximum van de auto kan geven, met 10% verlies. Een stopcontact (2,3 kW) geeft nog minder; dat staat bij de details.</p>
     <p class="meta">In het echt laadt een auto langzamer bij kou, een (bijna) volle accu, een versleten accu (let op de SOH in de advertentie) of een zwakke laadpaal. Oudere modellen zoals de Nissan Leaf en e-NV200 hebben een CHAdeMO-stekker; die zit niet op elke snellader. Renault Kangoo Z.E., ZOE vóór 2020 en smart ED/EQ kunnen helemaal niet DC-snelladen.</p></details>
   <section id="s-lijst" class="sectie on">
   <div id="overzicht"></div>
@@ -289,24 +292,35 @@ function btwOK(a){const f=$("btwf").value;if(!f)return true;
 // ---- elektrisch: accu, actieradius, snelladen
 const lo=x=>x==null?null:Array.isArray(x)?x[0]:x;
 const rng=(x,u="",d=0)=>{if(x==null)return "";const f=v=>(+v).toLocaleString("nl-NL",{maximumFractionDigits:d});return Array.isArray(x)&&x[0]!==x[1]?f(x[0])+"–"+f(x[1])+u:f(lo(x))+u};
+const kmPer5=a=>a.ev?lo(a.ev.km5)??lo(a.ev.km5_ac)??-1:-1;
+const stopMin=a=>{const e=a.ev;if(!e)return 1e9;if(e.min120)return e.min120[1];if(e.stop80)return 1e4-e.stop80.km[0];return e.uur120_ac?1e5+e.uur120_ac[1]:1e8};
 function evRegel(a){const e=a.ev;if(!e)return "";const d=[];
   if(e.accu)d.push(`🔋 <b>${rng(e.accu," kWh",1)}</b>`);
   if(e.dc)d.push(`⚡ max <b>${rng(e.dc," kW")}</b> DC${e.poort?" ("+esc(e.poort)+")":""}`);
   if(e.radius)d.push(`🛣 <b>${rng(e.radius," km")}</b> <span class="meta">${/WLTP/.test(e.radius_bron)?"WLTP":/NEDC/.test(e.radius_bron)?"NEDC (oude norm)":/advertentie/.test(e.radius_bron)?"volgens advertentie":"geschat"}</span>`);
-  if(e.geen_dc===true)d.push(`⏱ <b style="color:var(--slecht)">kan niet snelladen (DC)</b>`);
-  else if(e.km5)d.push(`⏱ <b>+${rng(e.km5," km")}</b> per 5 min snelladen${e.geen_dc==="deels"?' <span class="meta">(als hij DC heeft)</span>':""}`);
+  if(e.snelweg_radius)d.push(`<span class="meta">op de snelweg</span> <b>± ${rng(e.snelweg_radius," km")}</b>`);
+  if(e.km5&&e.geen_dc!==true)d.push(`⏱ snelladen: <b>± ${rng(e.km5," km")}</b> per 5 min${e.geen_dc==="deels"?' <span class="meta">(als hij DC heeft)</span>':""}`);
+  if(e.min120)d.push(`☕ <b>120 km</b> erbij in <b>± ${rng(e.min120," min")}</b>`);
+  else if(e.stop80)d.push(`☕ <span class="meta">120 km past niet in één stop:</span> <b>± ${rng(e.stop80.km," km")}</b> in ${rng(e.stop80.min," min")} <span class="meta">(10→80%)</span>`);
+  if(e.km5_ac&&e.geen_dc)d.push(`<span class="gewoon">🐢 ${e.geen_dc===true?"alleen gewoon laden":"of gewoon laden"}: <b>± ${rng(e.km5_ac," km",1)}</b> per 5 min</span>`);
+  else if(e.geen_dc===true)d.push(`⏱ <b style="color:var(--slecht)">kan niet snelladen (DC)</b>`);
   if(!d.length)return "";
   if(e.spec&&!e.zeker)d.push('<span class="meta">uitvoering onzeker</span>');
-  return `<div class="evr">${d.join("")} <button class="info" type="button" data-uitleg="1" title="Hoe berekend?">ⓘ</button></div>`}
+  return `<div class="evr">${d.map(x=>`<span>${x}</span>`).join("")} <button class="info" type="button" data-uitleg="1" title="Hoe berekend?">ⓘ</button></div>`}
 function evDetail(a){const e=a.ev;if(!e)return "";
   return `<div><h4>🔌 Elektrisch</h4><table>${tr("Accu (bruikbaar)",e.accu?rng(e.accu," kWh",1)+(e.accu_bron?" (volgens "+e.accu_bron+")":""):"onbekend")}
-  ${tr("Max. DC-snelladen",e.geen_dc===true?"kan niet DC-snelladen":e.dc?rng(e.dc," kW")+(e.poort?" — "+e.poort:""):"onbekend")}
-  ${tr("Gem. laadvermogen 10–80%",e.gem?rng(e.gem," kW")+" (schatting)":"")}${tr("AC-laden (thuis/paal)",e.ac?rng(e.ac," kW",1):"")}
+  ${tr("Max. DC-snelladen",e.geen_dc===true?"kan niet snelladen":e.dc?rng(e.dc," kW")+(e.poort?" — "+e.poort:""):"onbekend")}
+  ${tr("Laadvermogen snelle deel (10–50%)",e.snel_kw?rng(e.snel_kw," kW")+(e.curve==="bron"?" (uit laadcurve, Open EV Data)":e.curve==="deels"?" (deels uit laadcurve, deels geschat)":" (geschat: ± 80% van het maximum)"):"")}
+  ${tr("Laadvermogen gemiddeld 10–80%",e.gem?rng(e.gem," kW"):"")}${tr("Gewoon laden (AC), maximaal",e.ac?rng(e.ac," kW",1):"")}
   ${tr("Actieradius",e.radius?rng(e.radius," km")+" — "+e.radius_bron:"onbekend")}
   ${tr("Verbruik",e.verbruik?e.verbruik.toLocaleString("nl-NL")+" kWh/100 km — "+e.verbruik_bron:"")}
   ${tr("Snelwegverbruik (schatting)",e.snelweg_verbruik?e.snelweg_verbruik.toLocaleString("nl-NL")+" kWh/100 km (verbruik + 25%)":"")}
   ${tr("Snelweg-actieradius (schatting)",e.snelweg_radius?rng(e.snelweg_radius," km")+" (100→10%)":"")}
-  ${tr("Bijladen per 5 min snelladen",e.geen_dc===true?"—":e.km5?"+"+rng(e.km5," km")+" (schatting)":"")}
+  ${tr("Snelladen, per 5 min",e.geen_dc===true?"kan niet":e.km5?"± "+rng(e.km5," km")+" snelweg = "+rng(e.pct5,"%")+" van de accu (schatting)":"")}
+  ${tr("Koffiestop: 120 km erbij",e.min120?"± "+rng(e.min120," min")+" snelladen vanaf 10% (schatting)":e.stop80?"past niet tussen 10 en 80%: je laadt ± "+rng(e.stop80.km," km")+" bij in ± "+rng(e.stop80.min," min"):"")}
+  ${tr("Gewoon laden, per 5 min",e.km5_ac?"± "+rng(e.km5_ac," km",1)+" aan een laadpaal die dit vermogen geeft (schatting)":"")}
+  ${tr("Gewoon laden: 120 km erbij",e.uur120_ac?"± "+rng(e.uur120_ac," uur",1):"")}
+  ${tr("Stopcontact (2,3 kW), per 5 min",e.km5_stop?"± "+rng(e.km5_stop," km",1):"")}
   ${tr("Gegevens van",(e.spec||[]).join("; ")+(e.tweeling?" (technisch tweelingmodel)":""))}${tr("Let op",e.noot)}</table>
   <p class="meta">Schatting; zie ⓘ voor de berekening. Accuslijtage (SOH) staat soms in de advertentie.</p></div>`}
 const modelOK=(a,mo)=>mo===""||(mo==="__camper"?(data.camper_modellen||[]).includes(a.model):a.model===mo);
@@ -348,7 +362,7 @@ function render(){
     }
   }
   $("aanvultekst").innerHTML=aanv;
-  l.sort((a,b)=>so==="prijs"?a.prijs-b.prijs:so==="km"?a.km-b.km:so==="afstand"?(a.afstand_km??9e9)-(b.afstand_km??9e9):so==="jaar"?b.jaar-a.jaar:so==="geplaatst"?plaatsTs(b)-plaatsTs(a):so==="geplaatstoud"?plaatsTs(a)-plaatsTs(b):so==="apk"?(b.apk||"").localeCompare(a.apk||""):so==="bod"?((b.hoogste_bod||{}).bedrag||0)-((a.hoogste_bod||{}).bedrag||0):so==="radius"?(lo(b.ev&&b.ev.radius)??-1)-(lo(a.ev&&a.ev.radius)??-1):so==="km5"?(b.ev&&b.ev.geen_dc!==true?lo(b.ev.km5)??-1:-1)-(a.ev&&a.ev.geen_dc!==true?lo(a.ev.km5)??-1:-1):so==="accu"?(lo(b.ev&&b.ev.accu)??-1)-(lo(a.ev&&a.ev.accu)??-1):(b.eerst_gezien>a.eerst_gezien?1:-1));
+  l.sort((a,b)=>so==="prijs"?a.prijs-b.prijs:so==="km"?a.km-b.km:so==="afstand"?(a.afstand_km??9e9)-(b.afstand_km??9e9):so==="jaar"?b.jaar-a.jaar:so==="geplaatst"?plaatsTs(b)-plaatsTs(a):so==="geplaatstoud"?plaatsTs(a)-plaatsTs(b):so==="apk"?(b.apk||"").localeCompare(a.apk||""):so==="bod"?((b.hoogste_bod||{}).bedrag||0)-((a.hoogste_bod||{}).bedrag||0):so==="radius"?(lo(b.ev&&b.ev.radius)??-1)-(lo(a.ev&&a.ev.radius)??-1):so==="km5"?kmPer5(b)-kmPer5(a):so==="min120"?stopMin(a)-stopMin(b):so==="accu"?(lo(b.ev&&b.ev.accu)??-1)-(lo(a.ev&&a.ev.accu)??-1):(b.eerst_gezien>a.eerst_gezien?1:-1));
   $("tel").textContent=l.length+" auto's gevonden";
   $("lijst").innerHTML=l.map(a=>{
     const m=apkMnd(a.apk), badges=[], dagen=(nu-new Date(a.eerst_gezien))/864e5;
@@ -443,7 +457,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-uitleg]"
 function zetEV(aan){
   BRST.forEach(b=>$("b_"+b[0]).checked=aan?b[0]==="elektrisch":true);
   if(aan){$("maxp").value=(data&&data.ev_alle&&data.ev_alle.max)||15000;$("grijs").checked=true;$("aanvul").checked=false;$("model").value=""}
-  else{$("maxp").value=1000;$("grijs").checked=false;$("aanvul").checked=true;$("soortf").value="";$("model").value="__camper";$("minrad").value="";if(/^(radius|km5|accu)$/.test($("sort").value))$("sort").value="prijs"}
+  else{$("maxp").value=1000;$("grijs").checked=false;$("aanvul").checked=true;$("soortf").value="";$("model").value="__camper";$("minrad").value="";if(/^(radius|km5|accu|min120)$/.test($("sort").value))$("sort").value="prijs"}
   bewaarInst();if(data)render()}
 $("evknop").onclick=()=>zetEV(true);$("campknop").onclick=()=>zetEV(false);
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".sectie").forEach(x=>x.classList.toggle("on",x.id==="s-"+tab));if(data)render()});

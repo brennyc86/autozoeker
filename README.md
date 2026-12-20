@@ -11,9 +11,13 @@ Marktplaats en AutoScout24, goedkoopste eerst. Instellingen in `config.json` →
 `min_prijs`/`max_prijs`, `max_per_bron` (zoveel advertenties per site), `nieuwe_details_per_run`
 (zoveel nieuwe advertentiepagina's per run; de rest volgt in de volgende run) en `bewaar_dagen_offline`.
 
-Per elektrische auto toont de pagina accu (kWh), max. DC-laadvermogen (kW), actieradius en een schatting van
-het aantal km dat je in 5 minuten snelladen bijlaadt:
-gemiddeld laadvermogen 10–80% × 5/60 uur ÷ (WLTP-verbruik + 25%).
+Per elektrische auto toont de pagina accu (kWh), max. laadvermogen (kW), actieradius (fabriek en snelweg), en:
+- **km per 5 minuten snelladen** in het snelle deel: gemiddeld vermogen van 10 tot 50% accu × 5/60 ÷ snelwegverbruik;
+- **minuten voor 120 km erbij** vanaf 10%, langs de laadcurve; past dat niet onder 80%, dan wat er wel bij past;
+- **km per 5 minuten gewoon laden (AC)**: max. AC-vermogen × 0,9 × 5/60 ÷ snelwegverbruik.
+
+Snelwegverbruik = WLTP-verbruik + 25% (aanname). Zonder echte laadcurve geldt `CURVE_STD` in `zoek.py` (schatting).
+Alleen de afgeleide gegevens opnieuw uitrekenen, zonder iets op te halen: `python3 zoek.py --herbereken`.
 
 - Actieradius en WLTP-verbruik: RDW open data per kenteken (dataset 8ys7-d773).
 - Accu en laadvermogen: `ev_specs.json`, gemaakt met `tools/ev_specs_maken.py` uit

@@ -649,8 +649,36 @@ def bereik(xs, nd=0):
     return [int(lo) if nd == 0 else lo, int(hi) if nd == 0 else hi]
 
 
+# Laadcurve als de bron er geen heeft: deel van het maximum per 10%-stap van 10 tot 80% (samen ± 70% van het maximum)
+CURVE_STD = [0.85, 0.85, 0.80, 0.75, 0.65, 0.60, 0.50]
+AC_RENDEMENT = 0.9              # bij gewoon laden (AC) gaat ± 10% verloren in de lader van de auto
+PAUZE_KM = 120                  # zoveel km wil Brendan er bij een koffiestop bij hebben
+
+
+def curve(e):
+    return e.get("c") or [round(f * e["dc"], 1) for f in CURVE_STD]
+
+
+def laadstop(e, sw, km):
+    """Snelladen vanaf 10%: minuten voor `km` snelweg-km erbij; None als dat niet past tussen 10 en 80%."""
+    nodig, t = km * sw, 0.0
+    for p in curve(e):
+        stap = 0.1 * e["k"]
+        if nodig <= stap:
+            return t + nodig / p * 60
+        nodig -= stap
+        t += stap / p * 60
+    return None
+
+
+def piek_kw(e):
+    """Gemiddeld vermogen in het snelle deel: van 10 tot 50% accu."""
+    c = curve(e)[:4]
+    return 4 / sum(1 / p for p in c)
+
+
 def ev_info(a):
-    """Accu, laadvermogen, actieradius en 'km per 5 minuten snelladen' (schatting) voor een elektrische auto."""
+    """Accu, laadvermogen, actieradius en bijgeladen km per 5 minuten (snelladen én gewoon laden) voor een elektrische auto."""
     r = a.get("rdw") or {}
     wl_km, wl_wh = getal(r.get("wltp_km")), getal(r.get("wltp_wh"))
     ne_km, ne_wh = getal(r.get("nedc_km")), getal(r.get("nedc_wh"))
@@ -701,14 +729,31 @@ def ev_info(a):
             ev["gem"] = bereik([e["gem"] for e in dc])
         if len(dc) < len(c):
             ev["geen_dc"] = "deels" if dc else True
-        ac = [e["ac"] for e in c if e.get("ac")]
+        if dc:
+            ev["curve"] = "bron" if all(e.get("c") for e in dc) else "deels" if any(e.get("c") for e in dc) else "standaard"
+            ev["snel_kw"] = bereik([piek_kw(e) for e in dc])
+            ev["pct5"] = bereik([piek_kw(e) * LAAD_MIN / 60 / e["k"] * 100 for e in dc])
+        ac = [e["ac"] for e in cands if e.get("ac") and any(abs(e["k"] - x["k"]) < 0.1 for x in c)]
         if ac:
             ev["ac"] = bereik(ac, 1)
         if verbruik:
             sw = verbruik * VERBRUIK_OPSLAG / 100                       # kWh per km op de snelweg
             ev["snelweg_verbruik"] = round(sw * 100, 1)
-            ev["km5"] = bereik([min(e["gem"] * LAAD_MIN / 60, 0.7 * e["k"]) / sw for e in dc]) if dc else [0, 0]
             ev["snelweg_radius"] = bereik([0.9 * e["k"] / sw for e in c])
+            if dc:
+                ev["km5"] = bereik([piek_kw(e) * LAAD_MIN / 60 / sw for e in dc])
+                mn = [laadstop(e, sw, PAUZE_KM) for e in dc]
+                if None not in mn:
+                    ev["min120"] = bereik(mn)
+                else:                                                   # accu te klein: toon wat 10 -> 80% oplevert
+                    ev["stop80"] = {"km": bereik([0.7 * e["k"] / sw for e in dc]),
+                                    "min": bereik([sum(0.1 * e["k"] / p * 60 for p in curve(e)) for e in dc])}
+                    if any(x is not None for x in mn):
+                        ev["min120_soms"] = bereik(mn)
+            if ac:
+                ev["km5_ac"] = bereik([x * AC_RENDEMENT * LAAD_MIN / 60 / sw for x in ac], 1)
+                ev["uur120_ac"] = bereik([PAUZE_KM * sw / (x * AC_RENDEMENT) for x in ac], 1)
+            ev["km5_stop"] = round(2.3 * AC_RENDEMENT * LAAD_MIN / 60 / sw, 1)      # gewoon stopcontact, 10 A
     elif kwh_hint and m or a.get("ad_kwh"):
         ev["accu"], ev["accu_bron"] = [kwh_hint or a["ad_kwh"]] * 2, "advertentie"
     return ev or None
@@ -870,6 +915,18 @@ DETAIL_NIEUW_MAX = CFG.get("elektrisch_alle", {}).get("nieuwe_details_per_run", 
 PROBES_OUD_MAX = 120     # zoveel verdwenen advertenties per run nacontroleren
 
 
+def verrijk(a):
+    """Alles wat uit de opgehaalde gegevens wordt afgeleid."""
+    a["soort"] = soort(a)
+    if elektrisch((a.get("rdw") or {}).get("brandstof") or a.get("brandstof")):
+        a["ev"] = ev_info(a)
+
+
+def kop():
+    """Extra kopgegevens voor data.json."""
+    return {}
+
+
 def main():
     pad = ROOT / "docs" / "data.json"
     oud = {}
@@ -937,9 +994,7 @@ def main():
     for a in lijst:
         if a.get("kenteken") in rdw:
             pas_rdw_toe(a, rdw[a["kenteken"]])
-        a["soort"] = soort(a)
-        if elektrisch((a.get("rdw") or {}).get("brandstof") or a.get("brandstof")):
-            a["ev"] = ev_info(a)
+        verrijk(a)
         o = oud.get(a["id"])
         res = bool(a.get("gereserveerd"))
         was_res = bool(o and not o.get("online", True) and o.get("offline_reden") == "gereserveerd")
@@ -987,9 +1042,7 @@ def main():
         if oid in alle:
             continue
         o = dict(o)
-        o.setdefault("soort", soort(o))
-        if "ev" not in o and elektrisch((o.get("rdw") or {}).get("brandstof") or o.get("brandstof")):
-            o["ev"] = ev_info(o)
+        verrijk(o)
         if o.get("online", True):
             if bronstatus.get(o["bron"], 0) == 0:       # bron faalde: niets concluderen
                 uniek[("oud", oid)] = o
@@ -1015,11 +1068,22 @@ def main():
         uniek[("oud", oid)] = o
     uit = {"bijgewerkt": nu, "max_prijs": MAX, "ruim_max": RUIM, "ruim_max_elektrisch": RUIM_EL,
            "camper_modellen": [m["naam"] for m in CFG["modellen"]],
-           "ev_alle": {"aan": EV.get("aan", True), "min": EV_MIN, "max": EV_MAX, "per_bron": EV_PER_BRON, "opslag": VERBRUIK_OPSLAG, "minuten": LAAD_MIN}, "thuis": CFG.get("thuis", {}).get("naam", ""), "bronnen": bronstatus, "rdw_gevonden": len(rdw), "kentekens": len(kentekens),
+           **kop(), "ev_alle": {"aan": EV.get("aan", True), "min": EV_MIN, "max": EV_MAX, "per_bron": EV_PER_BRON, "opslag": VERBRUIK_OPSLAG, "minuten": LAAD_MIN, "pauze_km": PAUZE_KM}, "thuis": CFG.get("thuis", {}).get("naam", ""), "bronnen": bronstatus, "rdw_gevonden": len(rdw), "kentekens": len(kentekens),
            "auto": sorted(uniek.values(), key=lambda a: a["prijs"])}
     pad.write_text(json.dumps(uit, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{sum(a.get('online', True) for a in uit['auto'])} online, {sum(not a.get('online', True) for a in uit['auto'])} offline, bronnen: {bronstatus}, kentekens: {len(kentekens)}, RDW: {len(rdw)}")
 
 
+def herbereken():
+    """Alleen de afgeleide gegevens (laden, waarschuwingen, cijfers) opnieuw uitrekenen; niets ophalen."""
+    pad = ROOT / "docs" / "data.json"
+    d = json.load(open(pad, encoding="utf-8"))
+    for a in d["auto"]:
+        verrijk(a)
+    d.update(kop())
+    pad.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(len(d["auto"]), "auto's herberekend")
+
+
 if __name__ == "__main__":
-    main()
+    herbereken() if "--herbereken" in sys.argv else main()
