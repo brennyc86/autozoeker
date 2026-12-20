@@ -114,7 +114,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:v
     <p class="meta"><b>Snelweg ± km</b> is hoe ver je komt van 100 naar 10% bij ± 120 km/u. Daarvoor tellen we <b>25% op</b> bij het fabrieksverbruik (RDW/WLTP, of anders het gemiddelde uit Open EV Data). Die 25% is een aanname.</p>
     <p class="meta"><b>Snelladen, km per 5 min</b> gaat over het <b>snelle deel</b> van het laden: van 10 tot 50% accu. Het laadvermogen komt uit de laadcurve van het model. Heeft de bron geen curve, dan rekenen we met ± 80% van het maximum (schatting). <b>☕ 120 km erbij</b> volgt dezelfde curve: je komt aan met 10% en laadt 120 snelwegkilometers bij. Past dat niet onder de 80%, dan staat er hoeveel er wel bij past. Aansluiten en afrekenen zit er niet in.</p>
     <p class="meta"><b>Voorbeeld Opel Corsa-e</b> (46 kWh, max. 100 kW): in het snelle deel laadt hij gemiddeld ± 87 kW. 5 minuten is dan 87 × 5/60 = 7,3 kWh, dus 16% van de accu (± 1/6). Op de snelweg verbruikt hij ± 20 kWh per 100 km, dus dat is ± 37 km. Vergelijk dat met de ± 212 km op de snelweg, niet met de 330 km van de fabriek.</p>
-    <p class="meta"><b>🐢 Gewoon laden</b> is laden aan een gewone laadpaal of thuis (AC). We gaan uit van een paal die het maximum van de auto kan geven, met 10% verlies. Een stopcontact (2,3 kW) geeft nog minder; dat staat bij de details.</p>
+    <p class="meta"><b>🐢 Gewoon laden</b> is laden aan een gewone laadpaal of thuis (AC). We gaan uit van een paal die het maximum van de auto kan geven, met 10% verlies. Een stopcontact (2,3 kW) geeft nog minder; dat staat bij de details. Bij een deel van de modellen, vooral oudere, klopt het AC-vermogen in de bron niet of ontbreekt het. Daar hebben we het <b>zelf ingevuld uit modelkennis</b>; er staat dan “geschat” bij.</p>
     <p class="meta">In het echt laadt een auto langzamer bij kou, een (bijna) volle accu, een versleten accu (let op de SOH in de advertentie) of een zwakke laadpaal. Oudere modellen zoals de Nissan Leaf en e-NV200 hebben een CHAdeMO-stekker; die zit niet op elke snellader. Renault Kangoo Z.E., ZOE vóór 2020 en smart ED/EQ kunnen helemaal niet DC-snelladen.</p></details>
   <section id="s-lijst" class="sectie on">
   <div id="overzicht"></div>
@@ -302,7 +302,7 @@ function evRegel(a){const e=a.ev;if(!e)return "";const d=[];
   if(e.km5&&e.geen_dc!==true)d.push(`⏱ snelladen: <b>± ${rng(e.km5," km")}</b> per 5 min${e.geen_dc==="deels"?' <span class="meta">(als hij DC heeft)</span>':""}`);
   if(e.min120)d.push(`☕ <b>120 km</b> erbij in <b>± ${rng(e.min120," min")}</b>`);
   else if(e.stop80)d.push(`☕ <span class="meta">120 km past niet in één stop:</span> <b>± ${rng(e.stop80.km," km")}</b> in ${rng(e.stop80.min," min")} <span class="meta">(10→80%)</span>`);
-  if(e.km5_ac&&e.geen_dc)d.push(`<span class="gewoon">🐢 ${e.geen_dc===true?"alleen gewoon laden":"of gewoon laden"}: <b>± ${rng(e.km5_ac," km",1)}</b> per 5 min</span>`);
+  if(e.km5_ac&&e.geen_dc)d.push(`<span class="gewoon">🐢 ${e.geen_dc===true?"alleen gewoon laden":"of gewoon laden"}: <b>± ${rng(e.km5_ac," km",1)}</b> per 5 min${e.ac_bron&&e.ac_bron!=="bron"?` <span class="meta">(laadvermogen${e.ac_bron==="deels"?" deels":""} geschat)</span>`:""}</span>`);
   else if(e.geen_dc===true)d.push(`⏱ <b style="color:var(--slecht)">kan niet snelladen (DC)</b>`);
   if(!d.length)return "";
   if(e.spec&&!e.zeker)d.push('<span class="meta">uitvoering onzeker</span>');
@@ -328,7 +328,7 @@ function evDetail(a){const e=a.ev;if(!e)return "";
   return `<div><h4>🔌 Elektrisch</h4><table>${tr("Accu (bruikbaar)",e.accu?rng(e.accu," kWh",1)+(e.accu_bron?" (volgens "+e.accu_bron+")":""):"onbekend")}
   ${tr("Max. DC-snelladen",e.geen_dc===true?"kan niet snelladen":e.dc?rng(e.dc," kW")+(e.poort?" — "+e.poort:""):"onbekend")}
   ${tr("Laadvermogen snelle deel (10–50%)",e.snel_kw?rng(e.snel_kw," kW")+(e.curve==="bron"?" (uit laadcurve, Open EV Data)":e.curve==="deels"?" (deels uit laadcurve, deels geschat)":" (geschat: ± 80% van het maximum)"):"")}
-  ${tr("Laadvermogen gemiddeld 10–80%",e.gem?rng(e.gem," kW"):"")}${tr("Gewoon laden (AC), maximaal",e.ac?rng(e.ac," kW",1):"")}
+  ${tr("Laadvermogen gemiddeld 10–80%",e.gem?rng(e.gem," kW"):"")}${tr("Gewoon laden (AC), maximaal",e.ac?rng(e.ac," kW",1)+({schatting:" (geschat uit modelkennis)",deels:" (deels geschat uit modelkennis)",bron:" (Open EV Data)"}[e.ac_bron]||""):"")}
   ${tr("Actieradius",e.radius?rng(e.radius," km")+" — "+e.radius_bron:"onbekend")}
   ${tr("Verbruik",e.verbruik?e.verbruik.toLocaleString("nl-NL")+" kWh/100 km — "+e.verbruik_bron:"")}
   ${tr("Snelwegverbruik (schatting)",e.snelweg_verbruik?e.snelweg_verbruik.toLocaleString("nl-NL")+" kWh/100 km (verbruik + 25%)":"")}

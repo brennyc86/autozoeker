@@ -94,7 +94,7 @@ def nabewerken(uit):
         naam = (e["m"] + " " + e.get("var", "")).lower().strip()
         for b, rx, j0, j1, kw in AC_FIX:
             if e["b"] == b and j0 <= e["j"] <= j1 and re.search(rx, naam):
-                e["ac"] = kw
+                e["ac"], e["ach"] = kw, 1          # ach = AC-vermogen handmatig (modelkennis), niet uit de bron
                 break
         if e.get("dc") and "noot" not in e and any(e["b"] == b and re.search(rx, naam) for b, rx in DC_OPTIE):
             e["noot"] = "DC-snelladen was een optie: controleer of de stekker erop zit"
@@ -179,6 +179,7 @@ def main(bron):
         gezien.add(sl)
         uit.append({k2: v for k2, v in e.items() if v not in (None, "")})
     for e in AANVULLING:
+        e = dict(e, ach=1)
         uit.append(dict(e, gem=round(e["dc"] * 0.7, 1)) if e.get("dc") else dict(e))
     nabewerken(uit)
     uit.sort(key=lambda e: (e["b"], e["m"], e["j"], e["k"]))
@@ -186,7 +187,7 @@ def main(bron):
             "bron_bijgewerkt": d["meta"]["updated_at"][:10], "aantal": len(uit),
             "velden": {"b": "merk", "m": "model", "var": "variant", "j": "vanaf bouwjaar", "k": "bruikbare accu kWh",
                        "dc": "max DC-laadvermogen kW", "p": "DC-aansluiting", "gem": "gemiddeld DC-vermogen 10-80% kW",
-                       "v": "gemiddeld verbruik kWh/100 km", "ac": "max AC-laden kW", "r": "actieradius km (WLTP)", "noot": "opmerking",
+                       "v": "gemiddeld verbruik kWh/100 km", "ac": "max AC-laden kW", "ach": "1 = AC-vermogen handmatig ingevuld uit modelkennis (schatting)", "r": "actieradius km (WLTP)", "noot": "opmerking",
                        "c": "laadcurve: kW per 10%-stap van 10 tot 80% (ontbreekt als de bron geen echte curve heeft)"}}
     (ROOT / "ev_specs.json").write_text(json.dumps({"meta": meta, "auto": uit}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(len(uit), "vermeldingen geschreven")

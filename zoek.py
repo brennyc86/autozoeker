@@ -740,9 +740,12 @@ def ev_info(a):
             ev["curve"] = "bron" if all(e.get("c") for e in dc) else "deels" if any(e.get("c") for e in dc) else "standaard"
             ev["snel_kw"] = bereik([piek_kw(e) for e in dc])
             ev["pct5"] = bereik([piek_kw(e) * LAAD_MIN / 60 / e["k"] * 100 for e in dc])
-        ac = [e["ac"] for e in cands if e.get("ac") and any(abs(e["k"] - x["k"]) < 0.1 for x in c)]
+        ac_e = [e for e in cands if e.get("ac") and any(abs(e["k"] - x["k"]) < 0.1 for x in c)]
+        ac = [e["ac"] for e in ac_e]
         if ac:
             ev["ac"] = bereik(ac, 1)
+            hand = [bool(e.get("ach")) for e in ac_e]               # handmatig ingevuld uit modelkennis?
+            ev["ac_bron"] = "schatting" if all(hand) else "deels" if any(hand) else "bron"
         if verbruik:
             sw = verbruik * VERBRUIK_OPSLAG / 100                       # kWh per km op de snelweg
             ev["snelweg_verbruik"] = round(sw * 100, 1)
