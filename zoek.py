@@ -3,6 +3,7 @@
 haalt per kenteken de RDW-gegevens op en schrijft docs/data.json. Alleen standaardbibliotheek."""
 import html, json, math, re, time, urllib.request, urllib.error, urllib.parse, datetime, pathlib, sys, unicodedata
 import geschiktheid
+import reis
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "nl-NL,nl;q=0.9"}
@@ -765,6 +766,9 @@ def ev_info(a):
                 ev["km5_ac"] = bereik([x * AC_RENDEMENT * LAAD_MIN / 60 / sw for x in ac], 1)
                 ev["uur120_ac"] = bereik([PAUZE_KM * sw / (x * AC_RENDEMENT) for x in ac], 1)
             ev["km5_stop"] = round(2.3 * AC_RENDEMENT * LAAD_MIN / 60 / sw, 1)      # gewoon stopcontact, 10 A
+            ev["reis"] = reis.reken(c, sw, curve, lambda e: e.get("ac") or next((x["ac"] for x in ac_e if abs(x["k"] - e["k"]) < 0.1), None))
+            if not ev["reis"]:
+                del ev["reis"]
     elif kwh_hint and m or a.get("ad_kwh"):
         ev["accu"], ev["accu_bron"] = [kwh_hint or a["ad_kwh"]] * 2, "advertentie"
     return ev or None
@@ -1005,7 +1009,7 @@ def verrijk(a):
 
 def kop():
     """Extra kopgegevens voor data.json."""
-    return {"geschikt": geschiktheid.regels()}
+    return {"geschikt": geschiktheid.regels(), "reis": reis.regels()}
 
 
 def main():
